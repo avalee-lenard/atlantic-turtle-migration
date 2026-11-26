@@ -1,37 +1,635 @@
 ---
-title: "About"
+pagetitle: "About — Avalee Offshore"
+page-layout: custom
+toc: false
+anchor-sections: false
 ---
 
-## About This Website
+```{=html}
+<div class="ao-about-page">
 
-**Ocean Exploration** is a personal website built to grow alongside future ocean projects across three areas:
+  <!-- =====================================================================
+       ABOUT INTRODUCTORY HERO — ASYMMETRICAL EDITORIAL SPREAD
+       - Background: "images/about-chart-bg.jpg" (subtle 1937 North Atlantic chart).
+       - LEFT SIDE: "Meet Avalee" script intro, editable display headline, editable
+         intro paragraph, and your larger personal portrait.
+       - RIGHT SIDE: Three separate, slightly rotated & layered Polaroid adventure
+         photographs, each with its own replaceable image and caption.
+       ===================================================================== -->
+  <section class="ao-about-hero">
+    <div class="ao-about-chart-bg" aria-hidden="true"></div>
 
-- **[Voyages & Logs](voyages.qmd):** Sailing trips, route notes, and sea journals.
-- **[Marine Research](research.qmd):** Ocean data analysis and marine science projects.
-- **[Stories & Films](stories.qmd):** Ocean documentaries and photography.
+    <div class="ao-about-container">
+      <div class="ao-about-asym-grid">
 
-## Featured Project: Across the Atlantic
+        <!-- ===============================================================
+             LEFT COLUMN: INTRODUCTORY TEXT + LARGER PERSONAL PORTRAIT
+             =============================================================== -->
+        <div class="ao-about-left">
 
-Our first featured marine research project, **Across the Atlantic**, explores sea turtle distribution and migration patterns across the Atlantic Ocean. It uses a proposed sailing route from **Freeport, Bahamas**, to **the Azores, Portugal**, as a geographic frame to ask:
+          <div class="ao-about-intro-copy">
+            <!-- HANDWRITTEN SCRIPT INTRO PHRASE (matches homepage title font) -->
+            <span class="ao-about-meet">Meet Avalee</span>
 
-> How do sea turtle migration patterns connect the Caribbean and the Atlantic Ocean?
+            <!-- EDITABLE MAIN HEADLINE (wrap words in <em>...</em> for italic accent) -->
+            <h1 class="ao-about-title">
+              Life between <em>tide &amp; trail</em>
+            </h1>
 
-## Data and Workflow
+            <!-- EDITABLE INTRODUCTORY SUBTITLE / PARAGRAPH -->
+            <p class="ao-about-lead">
+              A marine biology student, sailor, and visual storyteller chasing curiosity from
+              turquoise coastal waters to high mountain ridges — documenting ocean science,
+              passages, and the places in between.
+            </p>
+          </div>
 
-All content on this site is based on geographic occurrence records from the **Ocean Biodiversity Information System (OBIS)**, filtered and plotted in R (`migration_map.R`) to produce `migration_map.png`:
+          <!-- LARGER PERSONAL PHOTOGRAPH (SEPARATE FROM THE POLAROIDS)
+               HOW TO REPLACE WITH ANOTHER PHOTO LATER:
+               1. Add your photo to "images/" (e.g., "images/avalee-about.jpg").
+               2. Change src="images/3Y8A1030.jpg" below to your new filename. -->
+          <figure class="ao-about-portrait-wrap">
+            <div class="ao-about-portrait-frame">
+              <img
+                src="images/3Y8A1030.jpg"
+                alt="Avalee sitting on sunlit coastal driftwood by the water"
+                class="ao-about-portrait-img"
+              />
+            </div>
+            <!-- OPTIONAL SUBTLE FIELD NOTE UNDER PORTRAIT (edit or remove anytime) -->
+            <figcaption class="ao-about-portrait-meta">
+              <span>FLORIDA &amp; OFFSHORE</span>
+              <span>MARINE SCIENCE · SAILING · FILM</span>
+            </figcaption>
+          </figure>
 
-| Detail | Value |
-|---|---|
-| **Data Source** | Ocean Biodiversity Information System (OBIS) |
-| **Atlantic Study Records** | 120,718 observations |
-| **Longitude Bounds** | `85°W` to `10°E` (`-85` to `10`) |
-| **Latitude Bounds** | `5°S` to `65°N` (`-5` to `65`) |
-| **Starting Reference Marker** | Freeport, Bahamas (`26.5°N, 78.7°W`) |
-| **Destination Reference Marker** | Azores, Portugal (`37.7°N, 25.7°W`) |
-| **Tools** | R (`dplyr`, `ggplot2`) and Quarto |
+        </div>
 
-## Scope and Limitations
 
-- **Combined Sea Turtle Records:** Our map plots all 120,718 Atlantic observations by latitude and longitude in one layer; it does not separate points by individual species, season, or individual animal track.
-- **Proposed Sailing Route:** As noted on the Home page, the red markers at Freeport and the Azores identify endpoints of a proposed sailing voyage, not a single measured turtle migration path.
-- **Survey Effort:** Dense clusters on the map reflect where sea turtles are frequently found as well as where scientific surveys and tracking programs collect the most data.
+        <!-- ===============================================================
+             RIGHT COLUMN: THREE LAYERED, ASYMMETRICAL ADVENTURE POLAROIDS
+             Replace each <img src="..."> and <figcaption> with your own!
+             =============================================================== -->
+        <div class="ao-polaroid-collage" aria-label="Adventure photographs">
+
+          <!-- POLAROID 1 (TOP-LEFT OF RIGHT SIDE) -->
+          <figure class="ao-polaroid ao-polaroid-1">
+            <div class="ao-polaroid-photo">
+              <img
+                src="images/hero-tropical-sailing.jpg"
+                alt="Sailboats crossing clear turquoise coastal water under sunlit clouds"
+              />
+            </div>
+            <figcaption class="ao-polaroid-caption">Turquoise passages &amp; salt air</figcaption>
+          </figure>
+
+          <!-- POLAROID 2 (MIDDLE-RIGHT, SLIGHTLY LARGER & LAYERED) -->
+          <figure class="ao-polaroid ao-polaroid-2">
+            <div class="ao-polaroid-photo">
+              <img
+                src="images/hero-ocean.jpg"
+                alt="Dolphin leaping above deep blue offshore ocean water with coastal peaks beyond"
+              />
+            </div>
+            <figcaption class="ao-polaroid-caption">Offshore wildlife &amp; fieldwork</figcaption>
+          </figure>
+
+          <!-- POLAROID 3 (LOWER-LEFT, LAYERED ADVENTURE TRAIL SHOT) -->
+          <figure class="ao-polaroid ao-polaroid-3">
+            <div class="ao-polaroid-photo">
+              <img
+                src="images/mountain-ridge.jpg"
+                alt="Warm sunset glow over alpine mountain ridges and evergreen valleys"
+              />
+            </div>
+            <figcaption class="ao-polaroid-caption">High ridges &amp; golden horizons</figcaption>
+          </figure>
+
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- =====================================================================
+       ADDITIONAL ABOUT SECTIONS (ADD MORE TO YOUR STORY BELOW)
+       Preserves your existing site & project background cleanly underneath.
+       ===================================================================== -->
+  <section class="ao-about-details">
+    <div class="ao-about-reading">
+
+      <h2>About This Website</h2>
+      <p>
+        <strong>Avalee Offshore</strong> is a personal website built to grow alongside future ocean
+        and outdoor projects across three areas:
+      </p>
+      <ul>
+        <li><a href="voyages.qmd"><strong>Projects &amp; Voyages:</strong></a> Sailing trips, route notes, and sea journals.</li>
+        <li><a href="research.qmd"><strong>Marine Research:</strong></a> Ocean data analysis and marine science projects.</li>
+        <li><a href="stories.qmd"><strong>Journal &amp; Films:</strong></a> Ocean documentaries, travel notes, and photography.</li>
+      </ul>
+
+      <h2>Featured Research: Across the Atlantic</h2>
+      <p>
+        Our featured marine research project, <strong>Across the Atlantic</strong>, explores sea turtle
+        distribution and migration patterns across the Atlantic Ocean. It uses a proposed sailing route
+        from <strong>Freeport, Bahamas</strong>, to <strong>the Azores, Portugal</strong>, as a geographic
+        frame to ask:
+      </p>
+      <blockquote>
+        How do sea turtle migration patterns connect the Caribbean and the Atlantic Ocean?
+      </blockquote>
+
+      <h2>Data and Workflow</h2>
+      <p>
+        Research mapping on this site is based on geographic occurrence records from the
+        <strong>Ocean Biodiversity Information System (OBIS)</strong>, filtered and plotted in R
+        (<code>migration_map.R</code>) to produce <code>migration_map.png</code>:
+      </p>
+
+      <div class="ao-about-table-wrap">
+        <table class="ao-about-table">
+          <thead>
+            <tr>
+              <th>Detail</th>
+              <th>Value</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Data Source</strong></td>
+              <td>Ocean Biodiversity Information System (OBIS)</td>
+            </tr>
+            <tr>
+              <td><strong>Atlantic Study Records</strong></td>
+              <td>120,718 observations</td>
+            </tr>
+            <tr>
+              <td><strong>Longitude Bounds</strong></td>
+              <td><code>85°W</code> to <code>10°E</code> (<code>-85</code> to <code>10</code>)</td>
+            </tr>
+            <tr>
+              <td><strong>Latitude Bounds</strong></td>
+              <td><code>5°S</code> to <code>65°N</code> (<code>-5</code> to <code>65</code>)</td>
+            </tr>
+            <tr>
+              <td><strong>Starting Reference Marker</strong></td>
+              <td>Freeport, Bahamas (<code>26.5°N, 78.7°W</code>)</td>
+            </tr>
+            <tr>
+              <td><strong>Destination Reference Marker</strong></td>
+              <td>Azores, Portugal (<code>37.7°N, 25.7°W</code>)</td>
+            </tr>
+            <tr>
+              <td><strong>Tools</strong></td>
+              <td>R (<code>dplyr</code>, <code>ggplot2</code>) and Quarto</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Scope and Limitations</h2>
+      <ul>
+        <li><strong>Combined Sea Turtle Records:</strong> Our map plots all 120,718 Atlantic observations by latitude and longitude in one layer; it does not separate points by individual species, season, or individual animal track.</li>
+        <li><strong>Proposed Sailing Route:</strong> As noted on the Home page, the markers at Freeport and the Azores identify endpoints of a proposed sailing voyage, not a single measured turtle migration path.</li>
+        <li><strong>Survey Effort:</strong> Dense clusters on the map reflect where sea turtles are frequently found as well as where scientific surveys and tracking programs collect the most data.</li>
+      </ul>
+
+    </div>
+  </section>
+
+</div>
+
+<style>
+  :root {
+    --ao-deep-navy: #14354b;
+    --ao-coastal-navy: #1d4962;
+    --ao-ocean-blue: #34627c;
+    --ao-blue-grey: #566b79;
+    --ao-turquoise: #167c88;
+    --ao-taupe-muted: #7d7263;
+    --ao-parchment: #f7f3ea;
+    --ao-ivory: #fcfaf5;
+    --ao-border-warm: #e3dacb;
+    --ao-coral: #d47451;
+
+    --ao-font-script: "Sacramento", cursive;
+    --ao-font-display: "Instrument Serif", Georgia, serif;
+    --ao-font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --ao-font-mono: "Azeret Mono", ui-monospace, SFMono-Regular, monospace;
+  }
+
+  body {
+    background-color: var(--ao-ivory);
+    color: var(--ao-deep-navy);
+    font-family: var(--ao-font-sans);
+    margin: 0;
+    overflow-x: hidden;
+  }
+
+  #quarto-content > * {
+    padding-top: 0 !important;
+  }
+
+  /* =====================================================================
+     INTRODUCTORY HERO — SUBTLE VINTAGE NAUTICAL CHART & ASYMMETRICAL SPREAD
+     ===================================================================== */
+  .ao-about-hero {
+    position: relative;
+    background-color: var(--ao-parchment);
+    padding: clamp(3.6rem, 6vw, 5.4rem) 0 clamp(4.4rem, 7vw, 6.2rem);
+    border-bottom: 1px solid var(--ao-border-warm);
+    overflow: hidden;
+  }
+
+  /* Whisper-faint 1937 North Atlantic chart texture woven into warm paper */
+  .ao-about-chart-bg {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background-image: url("images/about-chart-bg.jpg");
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+    opacity: 0.78;
+    pointer-events: none;
+  }
+
+  /* Soft paper veil behind left-side typography keeps reading effortless */
+  .ao-about-hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background: radial-gradient(
+      ellipse 58% 52% at 28% 26%,
+      rgba(252, 250, 245, 0.56) 0%,
+      rgba(247, 243, 234, 0.16) 68%,
+      rgba(244, 238, 226, 0.28) 100%
+    );
+    pointer-events: none;
+  }
+
+  .ao-about-container {
+    position: relative;
+    z-index: 1;
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0 2rem;
+  }
+
+  .ao-about-asym-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+    gap: clamp(2.5rem, 5vw, 4.5rem);
+    align-items: center;
+  }
+
+  /* =====================================================================
+     LEFT SIDE — SCRIPT INTRO, EDITORIAL HEADLINE & PERSONAL PORTRAIT
+     ===================================================================== */
+  .ao-about-left {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .ao-about-intro-copy {
+    max-width: 540px;
+    margin-bottom: 2.35rem;
+  }
+
+  .ao-about-meet {
+    display: inline-block;
+    font-family: var(--ao-font-script);
+    font-size: clamp(2.35rem, 3.6vw, 2.95rem);
+    font-weight: 400;
+    line-height: 0.95;
+    color: var(--ao-turquoise);
+    transform: rotate(-2deg);
+    margin-bottom: 0.35rem;
+  }
+
+  .ao-about-title {
+    font-family: var(--ao-font-display) !important;
+    font-size: clamp(2.95rem, 5vw, 4.25rem);
+    font-weight: 400;
+    line-height: 1.03;
+    letter-spacing: 0.005em;
+    color: var(--ao-deep-navy);
+    margin: 0 0 1.2rem;
+  }
+
+  .ao-about-title em {
+    color: var(--ao-ocean-blue);
+    font-style: italic;
+    position: relative;
+    display: inline-block;
+  }
+
+  .ao-about-title em::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0.06em;
+    height: 1.5px;
+    background-color: rgba(212, 116, 81, 0.45);
+    border-radius: 2px;
+  }
+
+  .ao-about-lead {
+    font-size: clamp(1rem, 1.25vw, 1.08rem);
+    line-height: 1.82;
+    color: #3d5362;
+    margin: 0;
+    padding-left: 1.15rem;
+    border-left: 2px solid rgba(22, 124, 136, 0.45);
+  }
+
+  /* Larger personal portrait frame — warm coastal gallery mat, distinct from Polaroids */
+  .ao-about-portrait-wrap {
+    margin: 0;
+    width: min(100%, 490px);
+  }
+
+  .ao-about-portrait-frame {
+    position: relative;
+    aspect-ratio: 5 / 4.15;
+    background-color: #fbf9f4;
+    padding: 0.75rem;
+    border-radius: 140px 18px 18px 18px;
+    border: 1px solid var(--ao-border-warm);
+    box-shadow:
+      0 20px 44px rgba(20, 53, 75, 0.09),
+      0 4px 12px rgba(20, 53, 75, 0.04);
+    overflow: hidden;
+  }
+
+  .ao-about-portrait-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 24% center;
+    border-radius: 132px 12px 12px 12px;
+    display: block;
+    transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .ao-about-portrait-frame:hover .ao-about-portrait-img {
+    transform: scale(1.02);
+  }
+
+  .ao-about-portrait-meta {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    font-family: var(--ao-font-mono);
+    font-size: 0.66rem;
+    letter-spacing: 0.09em;
+    color: var(--ao-taupe-muted);
+    margin-top: 0.75rem;
+    padding: 0.55rem 0.15rem 0;
+    border-top: 1px solid var(--ao-border-warm);
+  }
+
+  /* =====================================================================
+     RIGHT SIDE — THREE LAYERED, VARIED ADVENTURE POLAROIDS
+     ===================================================================== */
+  .ao-polaroid-collage {
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    padding: 0.5rem 0.25rem;
+  }
+
+  .ao-polaroid {
+    margin: 0;
+    background-color: #ffffff;
+    padding: 0.78rem 0.78rem 1.3rem;
+    border-radius: 3px;
+    border: 1px solid rgba(209, 199, 183, 0.72);
+    box-shadow:
+      0 18px 38px rgba(26, 40, 50, 0.12),
+      0 3px 10px rgba(26, 40, 50, 0.06);
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+                box-shadow 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  /* Varied sizes, rotations, and natural overlapping cascade */
+  .ao-polaroid-1 {
+    width: 62%;
+    align-self: flex-start;
+    margin-left: 2%;
+    transform: rotate(-4.2deg);
+    z-index: 1;
+  }
+
+  .ao-polaroid-2 {
+    width: 67%;
+    align-self: flex-end;
+    margin-top: -3.1rem;
+    margin-right: 1%;
+    transform: rotate(3.4deg);
+    z-index: 2;
+  }
+
+  .ao-polaroid-3 {
+    width: 59%;
+    align-self: flex-start;
+    margin-top: -2.7rem;
+    margin-left: 9%;
+    transform: rotate(-2.1deg);
+    z-index: 3;
+  }
+
+  .ao-polaroid:hover {
+    transform: rotate(0deg) translateY(-5px) scale(1.02);
+    z-index: 5;
+    box-shadow:
+      0 24px 48px rgba(20, 53, 75, 0.17),
+      0 6px 14px rgba(20, 53, 75, 0.08);
+  }
+
+  .ao-polaroid-photo {
+    aspect-ratio: 4 / 3.4;
+    overflow: hidden;
+    background-color: #ece7dc;
+  }
+
+  .ao-polaroid-2 .ao-polaroid-photo {
+    aspect-ratio: 4 / 3.65;
+  }
+
+  .ao-polaroid-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+  }
+
+  .ao-polaroid-caption {
+    margin-top: 0.85rem;
+    text-align: center;
+    font-family: var(--ao-font-script);
+    font-size: 1.56rem;
+    line-height: 1.05;
+    color: var(--ao-deep-navy);
+  }
+
+  /* =====================================================================
+     LOWER ABOUT PAGE EDITORIAL BODY
+     ===================================================================== */
+  .ao-about-details {
+    background-color: var(--ao-ivory);
+    padding: 4.5rem 0 5.5rem;
+  }
+
+  .ao-about-reading {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 0 2rem;
+  }
+
+  .ao-about-reading h2 {
+    font-family: var(--ao-font-display);
+    font-size: clamp(2rem, 3.2vw, 2.5rem);
+    font-weight: 400;
+    color: var(--ao-deep-navy);
+    margin: 2.6rem 0 0.85rem;
+    border-bottom: 1px solid var(--ao-border-warm);
+    padding-bottom: 0.4rem;
+  }
+
+  .ao-about-reading h2:first-child {
+    margin-top: 0;
+  }
+
+  .ao-about-reading p,
+  .ao-about-reading li {
+    font-size: 1.01rem;
+    line-height: 1.8;
+    color: #385060;
+  }
+
+  .ao-about-reading ul {
+    padding-left: 1.25rem;
+  }
+
+  .ao-about-reading li {
+    margin-bottom: 0.45rem;
+  }
+
+  .ao-about-reading a {
+    color: var(--ao-turquoise);
+    text-decoration: none;
+    border-bottom: 1px solid rgba(22, 124, 136, 0.35);
+  }
+
+  .ao-about-reading a:hover {
+    color: var(--ao-coral);
+    border-bottom-color: var(--ao-coral);
+  }
+
+  .ao-about-reading blockquote {
+    margin: 1.35rem 0;
+    padding: 0.9rem 1.35rem;
+    border-left: 2.5px solid var(--ao-turquoise);
+    background-color: var(--ao-parchment);
+    border-radius: 0 6px 6px 0;
+    font-family: var(--ao-font-display);
+    font-size: 1.45rem;
+    font-style: italic;
+    color: var(--ao-deep-navy);
+  }
+
+  .ao-about-table-wrap {
+    overflow-x: auto;
+    margin: 1.25rem 0 1.75rem;
+  }
+
+  .ao-about-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.94rem;
+    background-color: #ffffff;
+    border: 1px solid var(--ao-border-warm);
+    border-radius: 6px;
+    overflow: hidden;
+  }
+
+  .ao-about-table th,
+  .ao-about-table td {
+    padding: 0.72rem 1rem;
+    text-align: left;
+    border-bottom: 1px solid var(--ao-border-warm);
+  }
+
+  .ao-about-table th {
+    background-color: var(--ao-parchment);
+    font-family: var(--ao-font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ao-deep-navy);
+  }
+
+  @media (max-width: 960px) {
+    .ao-about-asym-grid {
+      grid-template-columns: 1fr;
+      gap: 3.2rem;
+    }
+
+    .ao-about-left {
+      max-width: 560px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    .ao-polaroid-collage {
+      max-width: 560px;
+      width: 100%;
+      margin: 0 auto;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .ao-about-container,
+    .ao-about-reading {
+      padding: 0 1.25rem;
+    }
+
+    .ao-about-portrait-meta {
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .ao-polaroid-collage {
+      gap: 1.6rem;
+      align-items: center;
+    }
+
+    .ao-polaroid-1,
+    .ao-polaroid-2,
+    .ao-polaroid-3 {
+      width: min(100%, 335px);
+      align-self: center;
+      margin: 0;
+    }
+
+    .ao-polaroid-1 {
+      transform: rotate(-1.8deg);
+    }
+
+    .ao-polaroid-2 {
+      transform: rotate(1.6deg);
+    }
+
+    .ao-polaroid-3 {
+      transform: rotate(-1.4deg);
+    }
+  }
+</style>
+```

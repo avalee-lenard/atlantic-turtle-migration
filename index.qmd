@@ -48,55 +48,57 @@ anchor-sections: false
 
 
   <!-- =====================================================================
-       2. PERSONAL INTRODUCTION & PORTRAIT SLOT
-       - Replace the portrait placeholder by adding your photo to "images/"
-         and setting <img src="images/your-photo.jpg" ...> inside .ao-portrait-frame.
-       - Replace the "Your words here" text below with your own introduction.
+       2. PERSONAL INTRODUCTION & PORTRAIT
+       HOW TO SWAP IN YOUR OWN PORTRAIT PHOTO:
+         1. Upload your photo into the "images/" folder (e.g., "images/avalee.jpg").
+         2. Change src="images/portrait-placeholder.jpg" on the <img> tag below
+            to your filename (e.g., src="images/avalee.jpg"), and update alt="...".
+         3. Update or remove the caption text inside .ao-field-caption if you wish.
        ===================================================================== -->
   <section id="personal-note" class="ao-section ao-section-cream">
     <div class="ao-container">
       <div class="ao-intro-spread ao-reveal">
 
-        <!-- PORTRAIT PHOTO SLOT -->
+        <!-- PORTRAIT PHOTO (LEFT COLUMN) -->
         <div class="ao-portrait-column">
           <div class="ao-portrait-frame">
-            <!-- UNCOMMENT THE <img> TAG BELOW AND ADD YOUR PHOTO PATH WHEN READY:
-            <img src="images/your-photo.jpg" alt="Portrait of Avalee" class="ao-portrait-img" />
-            -->
-            <div class="ao-portrait-placeholder">
-              <span class="ao-portrait-icon" aria-hidden="true">✦</span>
-              <span class="ao-portrait-prompt">Your Portrait Here</span>
-              <span class="ao-portrait-hint">Replace with your photo (e.g., <code>images/avalee.jpg</code>)</span>
-            </div>
+            <img
+              src="images/3Y8A1030.jpg"
+              alt="Avalee sitting on sunlit coastal driftwood by the water"
+              class="ao-portrait-img"
+            />
           </div>
+          <!-- OPTIONAL PHOTO CAPTION (edit or delete anytime) -->
           <div class="ao-field-caption">
-            <span>FIG. 01 — PERSONAL LOG</span>
-            <span>COASTS · MOUNTAINS · FIELDWORK</span>
+            <span>AVALEE OFFSHORE</span>
+            <span>FLORIDA · COASTS &amp; PEAKS</span>
           </div>
         </div>
 
-        <!-- PERSONAL INTRODUCTION COPY -->
+        <!-- PERSONAL INTRODUCTION COPY (RIGHT COLUMN) -->
         <div class="ao-intro-copy">
-          <span class="ao-eyebrow">Welcome Aboard</span>
-          <h2 class="ao-serif-heading">Notes from the water, the trail, and <em>the field.</em></h2>
+          <span class="ao-eyebrow">Welcome aboard</span>
+          <h2 class="ao-serif-heading ao-intro-heading">
+            A life of adventure fueled by <em>the deepest blues</em>
+            <span class="ao-heading-line">and <em>the highest peaks</em></span>
+          </h2>
 
           <div class="ao-editable-note">
-            <!-- EDIT YOUR PERSONAL INTRODUCTION HERE -->
+            <!-- EDIT YOUR PERSONAL INTRODUCTION PARAGRAPH BELOW: -->
             <p class="ao-lead-paragraph">
-              Your words here — introduce yourself in your own voice, share what draws you to the
-              ocean, marine biology, sailing, mountains, travel, and outdoor exploration, and invite
-              readers into what you are building and documenting here.
-            </p>
-            <p>
-              Your words here — add a second short paragraph if you would like, or remove it for a
-              minimal field-note opening.
+              I've always been drawn to the outdoors and the adventure of exploring somewhere new.
+              Growing up, I spent time traveling aboard boats with my family and trekking trails and
+              summits, experiences that shaped my love for the world around me. Now, as a marine
+              biology student in Florida, I'm chasing that same curiosity through research, sailing,
+              travel, photography, and film. I'm excited to explore the incredible places, people,
+              and cultures this world has to offer and share a little of it along the way.
             </p>
           </div>
 
           <div class="ao-intro-signoff-row">
             <span class="ao-script-signoff" aria-label="Avalee">— Avalee</span>
             <a href="about.qmd" class="ao-text-link">
-              More on the About page <span aria-hidden="true">→</span>
+              More on the About Page <span aria-hidden="true">→</span>
             </a>
           </div>
         </div>
@@ -662,13 +664,23 @@ anchor-sections: false
   }
 
   /* =====================================================================
-     2. PERSONAL INTRODUCTION & ARCHED EDITORIAL PORTRAIT SLOT
+     2. PERSONAL INTRODUCTION & ARCHED EDITORIAL PORTRAIT
      ===================================================================== */
   .ao-intro-spread {
     display: grid;
-    grid-template-columns: minmax(260px, 0.8fr) 1.2fr;
+    grid-template-columns: minmax(260px, 0.78fr) 1.22fr;
     gap: 4.25rem;
     align-items: center;
+  }
+
+  .ao-intro-heading {
+    font-size: clamp(2.15rem, 3.35vw, 2.85rem);
+    line-height: 1.12;
+    margin-bottom: 1.5rem;
+  }
+
+  .ao-heading-line {
+    display: block;
   }
 
   .ao-portrait-frame {
@@ -676,9 +688,9 @@ anchor-sections: false
     aspect-ratio: 4 / 5;
     background-color: #f3efe6;
     border: 1px solid var(--ao-border-sand);
-    border-radius: 200px 200px 12px 12px;
-    padding: 0.85rem;
-    box-shadow: 0 18px 40px rgba(20, 53, 75, 0.07);
+    border-radius: 220px 220px 14px 14px;
+    padding: 0.8rem;
+    box-shadow: 0 18px 40px rgba(20, 53, 75, 0.08);
     overflow: hidden;
   }
 
@@ -686,71 +698,34 @@ anchor-sections: false
     width: 100%;
     height: 100%;
     object-fit: cover;
-    border-radius: 190px 190px 6px 6px;
+    object-position: 26% center; /* Centers left-side subject cleanly inside the 4:5 arch */
+    border-radius: 210px 210px 8px 8px;
     display: block;
+    transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
-  .ao-portrait-placeholder {
-    width: 100%;
-    height: 100%;
-    border: 1px dashed rgba(29, 73, 98, 0.3);
-    border-radius: 190px 190px 6px 6px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    padding: 2.2rem 1.8rem 1.8rem;
-    color: var(--ao-coastal-navy);
-    background: linear-gradient(180deg, #e7f2f3 0%, #f5f1e8 100%);
-  }
-
-  .ao-portrait-icon {
-    font-size: 1.25rem;
-    color: var(--ao-turquoise);
-    margin-bottom: 0.6rem;
-  }
-
-  .ao-portrait-prompt {
-    font-family: var(--ao-font-display);
-    font-size: 1.85rem;
-    font-style: italic;
-    color: var(--ao-deep-navy);
-    margin-bottom: 0.4rem;
-  }
-
-  .ao-portrait-hint {
-    font-size: 0.82rem;
-    color: var(--ao-blue-grey);
-    line-height: 1.5;
-  }
-
-  .ao-portrait-hint code {
-    color: var(--ao-coastal-navy);
-    background: rgba(29, 73, 98, 0.08);
-    padding: 0.12rem 0.4rem;
-    border-radius: 4px;
-    font-size: 0.76rem;
+  .ao-portrait-frame:hover .ao-portrait-img {
+    transform: scale(1.02);
   }
 
   .ao-editable-note {
     border-left: 2px solid var(--ao-turquoise);
     padding-left: 1.4rem;
-    margin-bottom: 1.75rem;
+    margin-bottom: 1.85rem;
   }
 
   .ao-lead-paragraph {
-    font-size: 1.08rem;
-    line-height: 1.84;
+    font-size: 1.06rem;
+    line-height: 1.85;
     color: var(--ao-deep-navy);
-    margin: 0 0 1rem;
+    margin: 0;
   }
 
-  .ao-editable-note p:last-child {
+  .ao-editable-note p + p {
     font-size: 0.99rem;
     line-height: 1.78;
     color: var(--ao-blue-grey);
-    margin: 0;
+    margin: 1rem 0 0;
   }
 
   .ao-intro-signoff-row {
@@ -1245,6 +1220,8 @@ anchor-sections: false
 
     .ao-portrait-column {
       max-width: 380px;
+      width: 100%;
+      margin: 0 auto;
     }
 
     .ao-horizon-visual {
@@ -1290,6 +1267,10 @@ anchor-sections: false
       font-size: 0.64rem;
       letter-spacing: 0.16em;
       gap: 0.4rem 0.6rem;
+    }
+
+    .ao-heading-line {
+      display: inline;
     }
 
     .ao-chapter-row {
