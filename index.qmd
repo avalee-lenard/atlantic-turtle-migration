@@ -68,11 +68,6 @@ anchor-sections: false
               class="ao-portrait-img"
             />
           </div>
-          <!-- OPTIONAL PHOTO CAPTION (edit or delete anytime) -->
-          <div class="ao-field-caption">
-            <span>AVALEE OFFSHORE</span>
-            <span>FLORIDA · COASTS &amp; PEAKS</span>
-          </div>
         </div>
 
         <!-- PERSONAL INTRODUCTION COPY (RIGHT COLUMN) -->
