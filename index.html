@@ -155,11 +155,7 @@ ul.task-list li input[type="checkbox"] {
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="./research.html"> 
-<span class="menu-text">Research</span></a>
-  </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="./voyages.html"> 
-<span class="menu-text">Projects</span></a>
+<span class="menu-text">Research &amp; Projects</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="./stories.html"> 
@@ -293,25 +289,28 @@ ul.task-list li input[type="checkbox"] {
       <div class="ao-horizon-card ao-reveal">
         <!-- FEATURED EXPEDITION VISUAL -->
         <div class="ao-horizon-visual">
-          <img src="images/horizon-expedition.jpg" alt="Sailboat heeling across open ocean water toward a warm sunlit horizon" class="ao-horizon-img">
-          <span class="ao-horizon-badge">2029 · Offshore Expedition</span>
+          <img src="images/hylas-2027-route.png" alt="Nautical route map showing a 42-foot Hylas sailboat crossing the Gulf Stream from Freeport, Bahamas toward Miami, rounding the Florida Keys, and sailing up the west coast of Florida to Tampa Bay" class="ao-horizon-img">
+          <span class="ao-horizon-badge">2027 · Step One Passage</span>
         </div>
 
         <!-- FEATURED EXPEDITION DETAILS -->
         <div class="ao-horizon-body">
-          <span class="ao-horizon-label">Major Project Preview</span>
-          <h3 class="ao-expedition-name">The 2029 Atlantic Expedition</h3>
+          <span class="ao-horizon-label">Upcoming Sailing Passage · 42' Hylas</span>
+          <h3 class="ao-expedition-name">Bringing the Hylas Home: Bahamas to Tampa Bay</h3>
 
           <!-- EDIT YOUR EXPEDITION PREVIEW STORY HERE -->
           <p class="ao-horizon-preview">
-            Your words here
+            In 2027, we're moving a 42-foot Hylas sailboat from Freeport, Bahamas back to Florida's
+            Tampa Bay area—crossing the Gulf Stream toward Miami, sailing south and around the
+            Florida Keys, and running north up Florida's west coast. It marks Step One toward our
+            larger 2029 Atlantic sailing and marine research expedition.
           </p>
 
           <div class="ao-horizon-footer">
-            <a href="./voyages.html" class="ao-btn ao-btn-coral">
-              Follow the Expedition <span aria-hidden="true">→</span>
+            <a href="./research.html#projects" class="ao-btn ao-btn-coral">
+              Explore Research &amp; Projects <span aria-hidden="true">→</span>
             </a>
-            <span class="ao-horizon-note">Full route &amp; project log on Projects</span>
+            <span class="ao-horizon-note">Step 1 of the 2029 Expedition</span>
           </div>
         </div>
       </div>
@@ -387,7 +386,7 @@ ul.task-list li input[type="checkbox"] {
           <p>Documenting marine species movement and ocean conservation across open water.</p>
         </a>
 
-        <a href="./voyages.html" class="ao-dispatch-card">
+        <a href="./research.html#projects" class="ao-dispatch-card">
           <div class="ao-dispatch-media">
             <img src="images/coastal-peaks.jpg" alt="Lush green volcanic sea cliffs dropping into Atlantic surf under dramatic clouds" loading="lazy">
           </div>
@@ -433,23 +432,14 @@ ul.task-list li input[type="checkbox"] {
         <a href="./research.html" class="ao-chapter-row">
           <span class="ao-chapter-num">02</span>
           <div class="ao-chapter-main">
-            <h3>Research</h3>
-            <p>Marine science inquiries, ocean biodiversity mapping, and field analysis.</p>
-          </div>
-          <span class="ao-chapter-arrow" aria-hidden="true">→</span>
-        </a>
-
-        <a href="./voyages.html" class="ao-chapter-row">
-          <span class="ao-chapter-num">03</span>
-          <div class="ao-chapter-main">
-            <h3>Projects</h3>
-            <p>The 2029 Atlantic Expedition, offshore passages, and creative builds.</p>
+            <h3>Research &amp; Projects</h3>
+            <p>Marine science inquiries, biodiversity mapping, the 2029 Atlantic Expedition, and offshore builds.</p>
           </div>
           <span class="ao-chapter-arrow" aria-hidden="true">→</span>
         </a>
 
         <a href="./stories.html" class="ao-chapter-row">
-          <span class="ao-chapter-num">04</span>
+          <span class="ao-chapter-num">03</span>
           <div class="ao-chapter-main">
             <h3>Journal</h3>
             <p>Postcards, photography, mountain trails, travel notes, and films.</p>
@@ -470,8 +460,7 @@ ul.task-list li input[type="checkbox"] {
       </div>
       <div class="ao-footer-links">
         <a href="./about.html">About</a>
-        <a href="./research.html">Research</a>
-        <a href="./voyages.html">Projects</a>
+        <a href="./research.html">Research &amp; Projects</a>
         <a href="./stories.html">Journal</a>
       </div>
     </div>
@@ -949,13 +938,18 @@ ul.task-list li input[type="checkbox"] {
   .ao-horizon-visual {
     position: relative;
     min-height: 420px;
+    background-color: #14425a;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.65rem;
     overflow: hidden;
   }
 
   .ao-horizon-img {
     width: 100%;
     height: 100%;
-    object-fit: cover;
+    object-fit: contain;
     display: block;
     transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
   }
