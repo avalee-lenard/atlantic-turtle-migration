@@ -145,7 +145,7 @@ anchor-sections: false
           </p>
 
           <div class="ao-horizon-footer">
-            <a href="voyages.qmd" class="ao-btn ao-btn-coral">
+            <a href="research.qmd#projects" class="ao-btn ao-btn-coral">
               Follow the Expedition <span aria-hidden="true">→</span>
             </a>
             <span class="ao-horizon-note">Full route &amp; project log on Projects</span>
@@ -231,7 +231,7 @@ anchor-sections: false
           <p>Documenting marine species movement and ocean conservation across open water.</p>
         </a>
 
-        <a href="voyages.qmd" class="ao-dispatch-card">
+        <a href="research.qmd#projects" class="ao-dispatch-card">
           <div class="ao-dispatch-media">
             <img
               src="images/coastal-peaks.jpg"
@@ -285,23 +285,14 @@ anchor-sections: false
         <a href="research.qmd" class="ao-chapter-row">
           <span class="ao-chapter-num">02</span>
           <div class="ao-chapter-main">
-            <h3>Research</h3>
-            <p>Marine science inquiries, ocean biodiversity mapping, and field analysis.</p>
-          </div>
-          <span class="ao-chapter-arrow" aria-hidden="true">→</span>
-        </a>
-
-        <a href="voyages.qmd" class="ao-chapter-row">
-          <span class="ao-chapter-num">03</span>
-          <div class="ao-chapter-main">
-            <h3>Projects</h3>
-            <p>The 2029 Atlantic Expedition, offshore passages, and creative builds.</p>
+            <h3>Research &amp; Projects</h3>
+            <p>Marine science inquiries, biodiversity mapping, the 2029 Atlantic Expedition, and offshore builds.</p>
           </div>
           <span class="ao-chapter-arrow" aria-hidden="true">→</span>
         </a>
 
         <a href="stories.qmd" class="ao-chapter-row">
-          <span class="ao-chapter-num">04</span>
+          <span class="ao-chapter-num">03</span>
           <div class="ao-chapter-main">
             <h3>Journal</h3>
             <p>Postcards, photography, mountain trails, travel notes, and films.</p>
@@ -322,8 +313,7 @@ anchor-sections: false
       </div>
       <div class="ao-footer-links">
         <a href="about.qmd">About</a>
-        <a href="research.qmd">Research</a>
-        <a href="voyages.qmd">Projects</a>
+        <a href="research.qmd">Research &amp; Projects</a>
         <a href="stories.qmd">Journal</a>
       </div>
     </div>

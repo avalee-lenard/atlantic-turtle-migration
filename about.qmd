@@ -48,33 +48,33 @@ anchor-sections: false
           <figure class="ao-polaroid ao-polaroid-1">
             <div class="ao-polaroid-photo">
               <img
-                src="images/hero-tropical-sailing.jpg"
-                alt="Sailboats crossing clear turquoise coastal water under sunlit clouds"
+                src="images/28BFB7C9-2BE5-4689-8656-77C284EEFEA4.jpeg"
+                alt="Handstand in clear blue ocean water under a bright sky"
               />
             </div>
-            <figcaption class="ao-polaroid-caption">Turquoise passages</figcaption>
+            <figcaption class="ao-polaroid-caption">Freeport, Bahamas</figcaption>
           </figure>
 
           <!-- POLAROID 2 (CENTER) -->
           <figure class="ao-polaroid ao-polaroid-2">
             <div class="ao-polaroid-photo">
               <img
-                src="images/hero-ocean.jpg"
-                alt="Dolphin leaping above deep blue offshore ocean water with coastal peaks beyond"
+                src="images/ECFE273E-392B-4C06-8F39-760A69774772_1_102_o.jpeg"
+                alt="Paddleboarding across calm water into a golden sunset"
               />
             </div>
-            <figcaption class="ao-polaroid-caption">Offshore wildlife</figcaption>
+            <figcaption class="ao-polaroid-caption">sunsets in Key West</figcaption>
           </figure>
 
           <!-- POLAROID 3 (RIGHT) -->
           <figure class="ao-polaroid ao-polaroid-3">
             <div class="ao-polaroid-photo">
               <img
-                src="images/mountain-ridge.jpg"
-                alt="Warm sunset glow over alpine mountain ridges and evergreen valleys"
+                src="images/BE04FF67-6B3F-45DE-9552-0C05958CDB31.jpeg"
+                alt="Sea turtle swimming through clear turquoise water"
               />
             </div>
-            <figcaption class="ao-polaroid-caption">High ridges &amp; trails</figcaption>
+            <figcaption class="ao-polaroid-caption">Sailing The Atlantic</figcaption>
           </figure>
 
         </div>
@@ -121,15 +121,18 @@ anchor-sections: false
           <!-- SMALL CURSIVE GREETING -->
           <span class="ao-ocean-greeting">Howdy, I'm Avalee!</span>
 
-          <!-- EDITABLE PERSONAL BIO PLACEHOLDER -->
+          <!-- EDITABLE PERSONAL BIO -->
           <p class="ao-ocean-paragraph">
-            This space is ready for your personal introduction right over the turquoise ocean
-            water. You might share where you call home, what first sparked your love for the sea
-            and wild places, and what your days look like studying marine biology. You can also
-            talk about time spent under sail, in the water, or out exploring new coastlines and
-            mountain trails. Add a thought or two about the questions, stories, or fieldwork that
-            inspire your curiosity most right now. Whenever you're ready, simply replace this
-            placeholder paragraph with your own words.
+            I've called quite a few corners of the world home, thanks to growing up in a military
+            family. Having lived in three countries and moved seven times in thirteen years, I've
+            gotten to experience a little bit of life in places far beyond where I started, before
+            spending the last six years in Texas. But growing up on and around the water, I always
+            knew the ocean was where I wanted to spend my life learning, exploring, and finding
+            adventure. In 2020, that dream took on a whole new meaning when we moved aboard a
+            motorboat and spent 13 months traveling the Great American Loop. Turns out, living on
+            the water only made me want more of it. Now I'm back in Florida studying marine
+            biology, playing beach volleyball, working toward my captain's license, and dreaming up
+            a life that probably involves far more sailing miles than a permanent address.
           </p>
         </div>
       </div>
@@ -137,17 +140,23 @@ anchor-sections: false
       <!-- BOTTOM-LEFT QUADRANT: CONTINUOUS TURQUOISE WATER + SECOND PARAGRAPH -->
       <div id="more-of-the-journey" class="ao-checker-text-cell ao-cell-bottom-left">
         <div class="ao-ocean-copy">
-          <!-- OPTIONAL EDITABLE CURSIVE SUB-HEADING (edit or remove anytime) -->
-          <span class="ao-ocean-greeting">Beyond the Shoreline</span>
+          <h2 class="ao-ocean-heading">SO, WHAT'S THE PLAN?</h2>
 
-          <!-- EDITABLE SECOND PARAGRAPH PLACEHOLDER -->
           <p class="ao-ocean-paragraph">
-            Use this second section to share another chapter of your background, your favorite
-            kinds of outdoor adventures, or the vision behind Avalee Offshore. Around five
-            sentences fit comfortably here alongside the full-bleed adventure photograph on the
-            right. You could write about photography and filmmaking, future offshore passages, or
-            what draws you from open water to mountain terrain. Every line here is placeholder
-            text ready for your own story whenever you want to add it.
+            Honestly, I'm still figuring that out, and I think that's half the adventure. My camera
+            is rarely far from reach, and I find myself constantly drawn to the stories that exist
+            beyond the postcard views, the people, their livelihoods, their traditions, and the
+            ways the ocean shapes their lives. I'd love to turn that curiosity into a life of
+            sailing, education, and storytelling, traveling to places that teach me something new
+            and sharing those experiences through documentaries, writing, and a growing YouTube
+            channel. Whether I'm underwater, halfway up a mountain, somewhere offshore, or sitting
+            around a table with people I've just met, I want to be present enough to learn
+            something and capture a little of what makes this world so beautiful. My faith in
+            Christ is the biggest part of that vision, and I hope every adventure, big or small,
+            gives me an opportunity to share His love along the way. I've got plenty of miles to
+            go, a lot to learn about marine biology, and a few big dreams involving a sailboat of
+            my own. Until then, I'm taking life as it comes, chasing the things that make me feel
+            alive, and trusting God with the rest.
           </p>
         </div>
       </div>
@@ -158,8 +167,8 @@ anchor-sections: false
            2. Update src="images/coastal-peaks.jpg" and alt="..." below. -->
       <figure class="ao-bleed-photo ao-bleed-bottom-right">
         <img
-          src="images/coastal-peaks.jpg"
-          alt="Green volcanic sea cliffs meeting deep Atlantic water along a rugged island coast"
+          src="images/B2665C3D-C7D3-4C04-A5E0-33D4B9DEADA9.jpeg"
+          alt="Avalee smiling in front of a breaking turquoise ocean wave under a clear blue sky"
           class="ao-bleed-img ao-adventure-focus"
           loading="lazy"
         />
@@ -449,9 +458,10 @@ anchor-sections: false
   .ao-polaroid-caption {
     margin-top: 0.72rem;
     text-align: center;
-    font-family: var(--ao-font-script);
-    font-size: clamp(1.26rem, 1.48vw, 1.5rem);
-    line-height: 1.05;
+    font-family: var(--ao-font-display);
+    font-size: clamp(0.98rem, 1.15vw, 1.14rem);
+    letter-spacing: 0.02em;
+    line-height: 1.2;
     color: var(--ao-deep-navy);
     white-space: nowrap;
   }
@@ -552,7 +562,7 @@ anchor-sections: false
   }
 
   .ao-adventure-focus {
-    object-position: 58% center;
+    object-position: 51% 68%;
   }
 
   /* Open turquoise-water text quadrants (Top-Right & Bottom-Left) */
@@ -578,6 +588,17 @@ anchor-sections: false
     color: #ffffff;
     transform: rotate(-1.8deg);
     margin-bottom: 1rem;
+    text-shadow: 0 3px 16px rgba(7, 36, 52, 0.42);
+  }
+
+  .ao-ocean-heading {
+    font-family: var(--ao-font-display) !important;
+    font-size: clamp(1.85rem, 2.5vw, 2.3rem);
+    font-weight: 400;
+    letter-spacing: 0.04em;
+    line-height: 1.1;
+    color: #ffffff !important;
+    margin: 0 0 1rem;
     text-shadow: 0 3px 16px rgba(7, 36, 52, 0.42);
   }
 

@@ -1,17 +1,1876 @@
 ---
-title: "Marine Research"
+pagetitle: "Research & Projects — Avalee Offshore"
+page-layout: custom
+toc: false
+anchor-sections: false
+execute:
+  echo: false
+  warning: false
+  message: false
 ---
 
-## Ocean Data and Research Projects
+```{r}
+#| label: setup
+library(leaflet)
+library(plotly)
+library(htmltools)
+library(tidyverse)
 
-This section houses marine data explorations and ocean science projects.
+turtles <- read_csv("data/obis_atlantic_turtles.csv", show_col_types = FALSE) |>
+  mutate(
+    species_group = if_else(
+      common_name %in% c("Kemp's ridley", "Olive ridley"),
+      "Ridley (Kemp's & Olive)",
+      common_name
+    ),
+    species_group = factor(
+      species_group,
+      levels = c(
+        "Loggerhead",
+        "Green",
+        "Leatherback",
+        "Hawksbill",
+        "Ridley (Kemp's & Olive)"
+      )
+    ),
+    coord_label = paste0(
+      abs(round(lat, 2)), "°", if_else(lat >= 0, "N", "S"), ", ",
+      abs(round(lon, 2)), "°", if_else(lon >= 0, "E", "W")
+    ),
+    depth_label = if_else(
+      !is.na(depth_m),
+      paste0(format(depth_m, big.mark = ","), " m"),
+      "Not recorded"
+    ),
+    sst_label = if_else(
+      !is.na(sst_c),
+      paste0(sst_c, " °C"),
+      "Not recorded"
+    ),
+    shore_label = if_else(
+      !is.na(shore_nm),
+      paste0(format(shore_nm, big.mark = ","), " nm"),
+      "Coastal / unrecorded"
+    ),
+    iucn_label = case_when(
+      iucn == "CR" ~ "Critically Endangered (CR)",
+      iucn == "EN" ~ "Endangered (EN)",
+      iucn == "VU" ~ "Vulnerable (VU)",
+      TRUE ~ "Marine Protected Taxa"
+    ),
+    hover_html = paste0(
+      "<div style='font-family:Plus Jakarta Sans,sans-serif;font-size:12px;line-height:1.45;color:#14354b;'>",
+      "<strong style='font-size:13px;'>", htmlEscape(common_name), "</strong> ",
+      "<em style='color:#537082;'>(", htmlEscape(species), ")</em><br/>",
+      "<span style='color:#167c88;font-weight:600;'>", htmlEscape(tracking_method), "</span> · ",
+      htmlEscape(as.character(date)), "<br/>",
+      "<span style='color:#537082;'>", htmlEscape(coord_label), " · ", htmlEscape(region), "</span>",
+      "</div>"
+    ),
+    popup_html = paste0(
+      "<div style='font-family:Plus Jakarta Sans,sans-serif;min-width:245px;max-width:300px;color:#14354b;line-height:1.5;'>",
+      "<div style='font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:#167c88;font-weight:700;margin-bottom:2px;'>",
+      htmlEscape(tracking_method),
+      "</div>",
+      "<div style='font-size:16px;font-weight:700;margin-bottom:1px;'>",
+      htmlEscape(common_name),
+      "</div>",
+      "<div style='font-size:12px;font-style:italic;color:#537082;margin-bottom:8px;'>",
+      htmlEscape(species), " · ", htmlEscape(iucn_label),
+      "</div>",
+      "<div style='border-top:1px solid #dfd6c5;padding-top:7px;font-size:12px;'>",
+      "<div><strong>Date:</strong> ", htmlEscape(as.character(date)), "</div>",
+      "<div><strong>Location:</strong> ", htmlEscape(coord_label), " (", htmlEscape(region), ")</div>",
+      "<div><strong>Offshore / Depth:</strong> ", htmlEscape(shore_label), " · ", htmlEscape(depth_label), "</div>",
+      "<div><strong>Sea Surface Temp:</strong> ", htmlEscape(sst_label), "</div>",
+      "<div style='margin-top:5px;'><strong>Organization:</strong> ", htmlEscape(institution), "</div>",
+      "<div style='margin-top:3px;color:#537082;font-size:11.5px;'><strong>OBIS Study:</strong> ", htmlEscape(dataset), "</div>",
+      "</div></div>"
+    )
+  )
 
-### Featured Project: Across the Atlantic
+sp_summary <- read_csv("data/obis_species_summary.csv", show_col_types = FALSE)
+yr_counts <- read_csv("data/obis_yearly_counts.csv", show_col_types = FALSE)
+```
 
-Exploring how **120,718 sea turtle observations** from the Ocean Biodiversity Information System (OBIS) connect the Caribbean and the wider Atlantic Ocean along a proposed route from Freeport, Bahamas, to the Azores:
+```{=html}
+<div class="ao-rp-page">
 
-- [Project Overview & Atlantic Map](index.qmd#sailing-from-freeport-bahamas-to-the-azores)
-- [Migration Hotspots](hotspots.qmd)
-- [Species & Ocean Patterns](patterns.qmd)
+  <!-- =====================================================================
+       1. HERO SECTION — RESEARCH & PROJECTS PORTFOLIO
+       ===================================================================== -->
+  <header class="ao-rp-hero" id="top">
+    <div class="ao-rp-hero-media">
+      <img
+        src="images/hero-ocean.jpg"
+        alt="Dolphin leaping above deep Atlantic ocean water with coastal mountain peaks on the horizon"
+        class="ao-rp-hero-img"
+      />
+      <div class="ao-rp-hero-scrim" aria-hidden="true"></div>
+    </div>
 
-*Additional marine research projects will be added here.*
+    <div class="ao-rp-container ao-rp-hero-inner">
+      <span class="ao-rp-hero-kicker">Marine Biology · Data Visualization · Exploration · Storytelling</span>
+      <h1 class="ao-rp-hero-title">Research &amp; Projects</h1>
+      <p class="ao-rp-hero-lead">
+        A growing notebook of marine science coursework, interactive ocean data visualizations,
+        passage planning, and visual science communication—exploring how open biodiversity data and
+        storytelling illuminate life across the sea.
+      </p>
+
+      <nav class="ao-rp-jump-nav" aria-label="Page sections">
+        <a href="#featured-project" class="ao-rp-jump-pill ao-rp-jump-primary">Featured Investigation ↓</a>
+        <a href="#interactive-atlas" class="ao-rp-jump-pill">Interactive OBIS Map</a>
+        <a href="#data-charts" class="ao-rp-jump-pill">Data Graphics</a>
+        <a href="#turtle-investigation" class="ao-rp-jump-pill">Study Chapters</a>
+        <a href="#projects" class="ao-rp-jump-pill">Project Archive</a>
+        <a href="#curiosities" class="ao-rp-jump-pill">Current Curiosities</a>
+      </nav>
+    </div>
+  </header>
+
+
+  <!-- =====================================================================
+       2. FEATURED PROJECT — ACROSS THE ATLANTIC: LOST YEARS OF LOGGERHEAD'S
+       ===================================================================== -->
+  <section id="featured-project" class="ao-rp-section ao-rp-featured-section">
+    <div class="ao-rp-chart-bg" aria-hidden="true"></div>
+
+    <div class="ao-rp-container">
+      <div class="ao-rp-featured-header">
+        <span class="ao-rp-eyebrow">Featured Investigation · Undergraduate Coursework &amp; Open Data Synthesis</span>
+        <h2 class="ao-rp-serif-title">
+          Across the Atlantic: <em>Lost Years of Loggerhead's</em>
+        </h2>
+      </div>
+
+      <div class="ao-rp-featured-grid">
+        <!-- LEFT: PROJECT OVERVIEW & CONTEXT -->
+        <div class="ao-rp-featured-copy">
+          <div class="ao-rp-badge-row">
+            <span class="ao-rp-tag ao-rp-tag-teal">Biology Journal Club &amp; Presentation</span>
+            <span class="ao-rp-tag ao-rp-tag-sand">OBIS Marine Data · R / Leaflet / Plotly</span>
+          </div>
+
+          <p class="ao-rp-lead-text">
+            After loggerhead sea turtle hatchlings (<em>Caretta caretta</em>) scramble off western
+            Atlantic nesting beaches in Florida and the Bahamas, they vanish into open ocean currents
+            for years—a pelagic life stage marine biologists call <strong>"the lost years."</strong>
+          </p>
+
+          <p class="ao-rp-body-text">
+            This ongoing student investigation pairs academic literature from a biology class journal
+            club article and presentation with exploratory R visualizations of public records from the
+            <strong>Ocean Biodiversity Information System (OBIS)</strong>. Rather than representing
+            independent field tagging, this project uses published tracking archives and biodiversity
+            records across the Atlantic study window (<code>85°W–10°E</code>, <code>5°S–65°N</code>)
+            to visualize where sea turtles are documented between western Atlantic shelves, the
+            Sargasso Sea gyre, and mid-ocean islands such as the Azores.
+          </p>
+
+          <div class="ao-rp-stat-strip" role="list" aria-label="Dataset scope highlights">
+            <div class="ao-rp-stat-item" role="listitem">
+              <span class="ao-rp-stat-num">120,718+</span>
+              <span class="ao-rp-stat-label">OBIS Atlantic Baseline Records</span>
+            </div>
+            <div class="ao-rp-stat-item" role="listitem">
+              <span class="ao-rp-stat-num">6 Species</span>
+              <span class="ao-rp-stat-label">Atlantic Cheloniidae &amp; Dermochelyidae</span>
+            </div>
+            <div class="ao-rp-stat-item" role="listitem">
+              <span class="ao-rp-stat-num">1,758 Pins</span>
+              <span class="ao-rp-stat-label">Stratified Interactive Sample Below</span>
+            </div>
+          </div>
+
+          <div class="ao-rp-cta-row">
+            <a href="#interactive-atlas" class="ao-rp-btn ao-rp-btn-coral">
+              Explore Interactive Map <span aria-hidden="true">↓</span>
+            </a>
+            <a href="#turtle-investigation" class="ao-rp-btn ao-rp-btn-outline">
+              Browse Investigation Chapters
+            </a>
+          </div>
+        </div>
+
+        <!-- RIGHT: STATIC BASIN DENSITY PREVIEW CARD -->
+        <div class="ao-rp-featured-visual">
+          <div class="ao-rp-map-card">
+            <img
+              src="migration_map.png"
+              alt="Static R ggplot2 density map of 120,718 Atlantic sea turtle observations from OBIS between Freeport, Bahamas and the Azores"
+              class="ao-rp-static-map-img"
+            />
+            <div class="ao-rp-map-card-footer">
+              <div>
+                <span class="ao-rp-mono-label">STATIC FULL-ARCHIVE PLOT · R / GGPLOT2</span>
+                <p class="ao-rp-map-card-note">
+                  All 120,718 initial Atlantic OBIS points plotted with transparency
+                  (<code>alpha = 0.18</code>) alongside a proposed Freeport, Bahamas → Azores
+                  reference route.
+                </p>
+              </div>
+              <div class="ao-rp-subpage-links">
+                <a href="hotspots.qmd">Hotspots Notes →</a>
+                <a href="patterns.qmd">Ocean Patterns →</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- =====================================================================
+       3. INTERACTIVE DATA VISUALIZATION STUDIO (PRIORITY SHOWCASE)
+       ===================================================================== -->
+  <section id="interactive-atlas" class="ao-rp-section ao-rp-atlas-section">
+    <div class="ao-rp-container">
+
+      <div class="ao-rp-section-header">
+        <div>
+          <span class="ao-rp-eyebrow">Interactive Data Visualization · OBIS v3 Occurrence Archive</span>
+          <h2 class="ao-rp-serif-title">Atlantic Sea Turtle Observation &amp; Telemetry Atlas</h2>
+        </div>
+        <p class="ao-rp-header-desc">
+          Pan and zoom across <strong>1,758 real OBIS occurrence records</strong> stratified across
+          seven Atlantic regions. <strong>Hover</strong> any pin for a quick summary, <strong>click</strong>
+          for full study metadata (institution, tracking method, date, ocean depth, and sea surface
+          temperature), or toggle species layers in the top-right control box.
+        </p>
+      </div>
+
+      <div class="ao-rp-map-frame">
+```
+
+```{r}
+#| label: interactive-obis-map
+species_palette <- c(
+  "Loggerhead" = "#d47451",
+  "Green" = "#1ca37b",
+  "Leatherback" = "#3c68b1",
+  "Hawksbill" = "#e09f3e",
+  "Ridley (Kemp's & Olive)" = "#8c5aa8"
+)
+
+pal <- colorFactor(
+  palette = unname(species_palette),
+  levels = names(species_palette)
+)
+
+# Great-circle style curve points connecting Freeport, Bahamas (-78.7, 26.5) to Azores (-25.7, 37.7)
+route_lons <- seq(-78.7, -25.7, length.out = 40)
+route_lats <- seq(26.5, 37.7, length.out = 40) +
+  2.4 * sin(seq(0, pi, length.out = 40))
+
+m <- leaflet(
+  options = leafletOptions(minZoom = 2, maxZoom = 13, worldCopyJump = TRUE),
+  width = "100%",
+  height = "580px"
+) |>
+  addProviderTiles("Esri.OceanBasemap", group = "Ocean Bathymetry") |>
+  addProviderTiles("CartoDB.Positron", group = "Light Data Atlas") |>
+  addProviderTiles("Esri.WorldImagery", group = "Satellite Imagery") |>
+  setView(lng = -48, lat = 30.5, zoom = 4)
+
+# Add each species as its own toggleable interactive layer
+for (sp in names(species_palette)) {
+  sub_df <- turtles |> filter(species_group == sp)
+  m <- m |>
+    addCircleMarkers(
+      data = sub_df,
+      lng = ~lon,
+      lat = ~lat,
+      group = sp,
+      radius = ~if_else(tracking_method == "Satellite Telemetry", 5.6, 4.4),
+      color = ~if_else(tracking_method == "Satellite Telemetry", "#ffffff", species_palette[[sp]]),
+      weight = ~if_else(tracking_method == "Satellite Telemetry", 1.3, 0.8),
+      fillColor = species_palette[[sp]],
+      fillOpacity = 0.82,
+      label = sub_df$hover_html |> map(\(x) HTML(x)),
+      labelOptions = labelOptions(
+        style = list(
+          "background" = "rgba(252, 250, 245, 0.97)",
+          "border" = "1px solid #cfe0e3",
+          "border-radius" = "8px",
+          "padding" = "6px 10px",
+          "box-shadow" = "0 6px 18px rgba(20, 53, 75, 0.14)"
+        ),
+        direction = "auto"
+      ),
+      popup = ~popup_html
+    )
+}
+
+# Add proposed Freeport -> Azores sailing reference corridor
+m <- m |>
+  addPolylines(
+    lng = route_lons,
+    lat = route_lats,
+    group = "Reference Route (Freeport → Azores)",
+    color = "#14354b",
+    weight = 2.4,
+    opacity = 0.85,
+    dashArray = "7, 7"
+  ) |>
+  addCircleMarkers(
+    lng = c(-78.7, -25.7),
+    lat = c(26.5, 37.7),
+    group = "Reference Route (Freeport → Azores)",
+    radius = 7,
+    color = "#ffffff",
+    weight = 2,
+    fillColor = "#14354b",
+    fillOpacity = 1,
+    label = list(
+      HTML("<strong>Freeport, Bahamas</strong> (26.5°N, 78.7°W)<br/>Western Atlantic shelf &amp; Gulf Stream entry"),
+      HTML("<strong>Ponta Delgada, Azores</strong> (37.7°N, 25.7°W)<br/>Mid-Atlantic developmental foraging hub")
+    ),
+    popup = c(
+      "<div style='font-family:Plus Jakarta Sans,sans-serif;color:#14354b;'><strong>Freeport, Bahamas (26.5°N, 78.7°W)</strong><br/>Proposed passage departure point near major western Atlantic loggerhead and green turtle habitats.</div>",
+      "<div style='font-family:Plus Jakarta Sans,sans-serif;color:#14354b;'><strong>Azores Archipelago (37.7°N, 25.7°W)</strong><br/>Proposed passage landfall and well-studied mid-ocean foraging region for juvenile North Atlantic loggerheads.</div>"
+    )
+  ) |>
+  addLayersControl(
+    baseGroups = c("Ocean Bathymetry", "Light Data Atlas", "Satellite Imagery"),
+    overlayGroups = c(names(species_palette), "Reference Route (Freeport → Azores)"),
+    options = layersControlOptions(collapsed = FALSE)
+  ) |>
+  addLegend(
+    position = "bottomleft",
+    colors = unname(species_palette),
+    labels = names(species_palette),
+    title = "Sea Turtle Species",
+    opacity = 0.9
+  ) |>
+  addScaleBar(position = "bottomright")
+
+m
+```
+
+```{=html}
+        <div class="ao-rp-map-legend-bar">
+          <span><strong>Pin Styling:</strong> White-ringed markers indicate <em>Satellite Telemetry</em> records; solid-rimmed markers indicate <em>Visual, Vessel, or Aerial Surveys</em>.</span>
+          <span><strong>Source:</strong> Ocean Biodiversity Information System (OBIS v3 API)</span>
+        </div>
+      </div>
+
+      <!-- DATA INTERPRETATION GUARDRAIL CALLOUT -->
+      <div class="ao-rp-method-callout" role="note" aria-label="How to interpret biodiversity observation data">
+        <div class="ao-rp-method-title">Reading Ocean Observation Data Responsibly</div>
+        <div class="ao-rp-method-grid">
+          <p>
+            <strong>1. Observation counts ≠ population size.</strong> Dense clusters along Florida,
+            the Bahamas, and the Azores reflect both productive sea turtle habitat <em>and</em>
+            concentrated research effort (nesting patrols, aerial transects, and tagging programs).
+            Remote open-ocean waters are harder to sample.
+          </p>
+          <p>
+            <strong>2. Occurrence records ≠ individual migration tracks.</strong> Points in OBIS
+            combine multi-decade sightings and telemetry pings from many institutions. The dashed
+            Freeport-to-Azores arc marks a proposed Atlantic sailing reference corridor across the
+            gyre—not a single turtle's measured path.
+          </p>
+        </div>
+      </div>
+
+
+      <!-- INTERACTIVE PLOTLY CHARTS -->
+      <div id="data-charts" class="ao-rp-charts-subheader">
+        <span class="ao-rp-eyebrow">Quantitative Breakdown · Interactive Graphics</span>
+        <h3 class="ao-rp-charts-heading">Species Composition, Archival Timeline &amp; Pelagic Depth Profile</h3>
+      </div>
+
+      <div class="ao-rp-charts-grid">
+        <!-- CHART 1: SPECIES COMPARISON -->
+        <div class="ao-rp-chart-card">
+          <div class="ao-rp-chart-card-head">
+            <span class="ao-rp-mono-label">FIG. 01 · ATLANTIC SPECIES TOTALS</span>
+            <h4>Loggerheads Dominate Atlantic OBIS Records</h4>
+            <p>Total species-identified sea turtle records within the <code>85°W–10°E, 5°S–65°N</code> study window.</p>
+          </div>
+```
+
+```{r}
+#| label: plotly-species-comparison
+sp_plot_df <- sp_summary |>
+  mutate(
+    share_pct = round(100 * total_records / sum(total_records), 1),
+    common_ordered = fct_reorder(commonName, total_records),
+    bar_color = case_when(
+      commonName == "Loggerhead" ~ "#d47451",
+      commonName == "Green" ~ "#1ca37b",
+      commonName == "Leatherback" ~ "#3c68b1",
+      commonName == "Hawksbill" ~ "#e09f3e",
+      TRUE ~ "#8c5aa8"
+    ),
+    hover_txt = paste0(
+      "<b>", commonName, "</b> (<i>", scientificName, "</i>)<br>",
+      "Atlantic OBIS Records: <b>", format(total_records, big.mark = ","), "</b><br>",
+      "Share of Identified Records: ", share_pct, "%"
+    )
+  )
+
+plot_ly(
+  data = sp_plot_df,
+  x = ~total_records,
+  y = ~common_ordered,
+  type = "bar",
+  orientation = "h",
+  marker = list(color = ~bar_color, line = list(color = "#ffffff", width = 1)),
+  text = ~paste0(format(total_records, big.mark = ","), " (", share_pct, "%)"),
+  textposition = "outside",
+  cliponaxis = FALSE,
+  hovertext = ~hover_txt,
+  hoverinfo = "text",
+  height = 340
+) |>
+  layout(
+    margin = list(l = 105, r = 95, t = 10, b = 45),
+    paper_bgcolor = "rgba(0,0,0,0)",
+    plot_bgcolor = "rgba(0,0,0,0)",
+    font = list(family = "Plus Jakarta Sans, sans-serif", color = "#14354b", size = 12),
+    xaxis = list(
+      title = "Recorded Observations in OBIS",
+      gridcolor = "#e5eff1",
+      zeroline = FALSE,
+      range = c(0, max(sp_plot_df$total_records) * 1.28)
+    ),
+    yaxis = list(title = "")
+  ) |>
+  config(displayModeBar = FALSE, responsive = TRUE)
+```
+
+```{=html}
+        </div>
+
+        <!-- CHART 2: ANNUAL OBSERVATIONS TIMELINE -->
+        <div class="ao-rp-chart-card">
+          <div class="ao-rp-chart-card-head">
+            <span class="ao-rp-mono-label">FIG. 02 · ARCHIVAL TIMELINE (1970–2025)</span>
+            <h4>Satellite Telemetry Transformed Ocean Records</h4>
+            <p>Annual Atlantic OBIS records reflect expanding Argos tagging and data-sharing networks—not population spikes.</p>
+          </div>
+```
+
+```{r}
+#| label: plotly-yearly-timeline
+yr_plot_df <- yr_counts |>
+  filter(year >= 1970, year <= 2025) |>
+  mutate(
+    hover_txt = paste0(
+      "Year: <b>", year, "</b><br>",
+      "Recorded Atlantic Observations: <b>", format(records, big.mark = ","), "</b>"
+    )
+  )
+
+plot_ly(
+  data = yr_plot_df,
+  x = ~year,
+  y = ~records,
+  type = "scatter",
+  mode = "lines+markers",
+  fill = "tozeroy",
+  fillcolor = "rgba(22, 124, 136, 0.16)",
+  line = list(color = "#167c88", width = 2.4),
+  marker = list(color = "#14354b", size = 5),
+  hovertext = ~hover_txt,
+  hoverinfo = "text",
+  height = 340
+) |>
+  layout(
+    margin = list(l = 60, r = 20, t = 15, b = 45),
+    paper_bgcolor = "rgba(0,0,0,0)",
+    plot_bgcolor = "rgba(0,0,0,0)",
+    font = list(family = "Plus Jakarta Sans, sans-serif", color = "#14354b", size = 12),
+    xaxis = list(title = "Observation Year", gridcolor = "#e5eff1"),
+    yaxis = list(title = "OBIS Records", gridcolor = "#e5eff1", zeroline = FALSE),
+    annotations = list(
+      list(
+        x = 2005,
+        y = max(yr_plot_df$records) * 0.92,
+        text = "Satellite tagging &<br>OBIS-SEAMAP growth",
+        showarrow = TRUE,
+        arrowhead = 2,
+        ax = -55,
+        ay = -18,
+        font = list(size = 11, color = "#34627c")
+      )
+    )
+  ) |>
+  config(displayModeBar = FALSE, responsive = TRUE)
+```
+
+```{=html}
+        </div>
+      </div>
+
+      <!-- CHART 3 FULL-WIDTH: OFFSHORE DISTANCE VS SEAFLOOR DEPTH BY METHOD -->
+      <div class="ao-rp-chart-card ao-rp-chart-wide">
+        <div class="ao-rp-chart-card-head">
+          <span class="ao-rp-mono-label">FIG. 03 · HOW TRACKING TECHNOLOGY UNLOCKS THE "LOST YEARS"</span>
+          <h4>From Shallow Continental Shelves to the Deep Pelagic Gyre</h4>
+          <p>
+            Comparing distance from shore (nautical miles) and underlying seafloor depth (meters)
+            across our stratified Atlantic OBIS sample. Visual and aerial surveys cluster near
+            coastal shelves, whereas <strong>satellite telemetry</strong> follows turtles across
+            abyssal waters deeper than 4,000 meters. Click legend items to isolate methods.
+          </p>
+        </div>
+```
+
+```{r}
+#| label: plotly-depth-offshore
+hab_df <- turtles |>
+  filter(!is.na(depth_m), !is.na(shore_nm), depth_m >= 0, shore_nm >= 0) |>
+  mutate(
+    method_group = if_else(
+      tracking_method == "Satellite Telemetry",
+      "Satellite Telemetry (Tag)",
+      "Visual, Aerial & Vessel Surveys"
+    ),
+    hover_hab = paste0(
+      "<b>", common_name, "</b> (", region, ")<br>",
+      "Method: ", tracking_method, "<br>",
+      "Distance Offshore: <b>", shore_nm, " nm</b><br>",
+      "Seafloor Depth: <b>", format(depth_m, big.mark = ","), " m</b><br>",
+      "SST: ", sst_label
+    )
+  )
+
+plot_ly(
+  data = hab_df,
+  x = ~shore_nm,
+  y = ~depth_m,
+  color = ~method_group,
+  colors = c(
+    "Satellite Telemetry (Tag)" = "#d47451",
+    "Visual, Aerial & Vessel Surveys" = "#167c88"
+  ),
+  type = "scatter",
+  mode = "markers",
+  marker = list(size = 6.5, opacity = 0.72),
+  hovertext = ~hover_hab,
+  hoverinfo = "text",
+  height = 360
+) |>
+  layout(
+    margin = list(l = 70, r = 25, t = 15, b = 50),
+    paper_bgcolor = "rgba(0,0,0,0)",
+    plot_bgcolor = "rgba(0,0,0,0)",
+    font = list(family = "Plus Jakarta Sans, sans-serif", color = "#14354b", size = 12),
+    xaxis = list(
+      title = "Distance from Nearest Coastline (Nautical Miles)",
+      gridcolor = "#e5eff1",
+      zeroline = FALSE
+    ),
+    yaxis = list(
+      title = "Ocean Seafloor Depth (Meters, Inverted)",
+      autorange = "reversed",
+      gridcolor = "#e5eff1",
+      zeroline = FALSE
+    ),
+    legend = list(orientation = "h", x = 0.01, y = 1.11)
+  ) |>
+  config(displayModeBar = FALSE, responsive = TRUE)
+```
+
+```{=html}
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- =====================================================================
+       4. EXPANDABLE SEA TURTLE INVESTIGATION CHAPTERS
+       Designed as modular, honest, expandable sections for ongoing growth.
+       ===================================================================== -->
+  <section id="turtle-investigation" class="ao-rp-section ao-rp-chapters-section">
+    <div class="ao-rp-container">
+
+      <div class="ao-rp-section-header">
+        <div>
+          <span class="ao-rp-eyebrow">Modular Investigation Framework · Loggerhead Study</span>
+          <h2 class="ao-rp-serif-title">Inside the Atlantic Sea Turtle Investigation</h2>
+        </div>
+        <p class="ao-rp-header-desc">
+          Structured as an expandable research notebook so each biological theme, reading summary,
+          and visualization can grow alongside future coursework. Click any chapter to expand.
+        </p>
+      </div>
+
+      <div class="ao-rp-accordion-list">
+
+        <!-- SUBSECTION 1 -->
+        <details class="ao-rp-details" open>
+          <summary class="ao-rp-summary">
+            <span class="ao-rp-chap-num">01</span>
+            <span class="ao-rp-chap-title">Atlantic Sea Turtle Observations &amp; Distribution</span>
+            <span class="ao-rp-status-pill ao-rp-status-live">Data Mapped</span>
+          </summary>
+          <div class="ao-rp-details-body">
+            <p>
+              Across the OBIS Atlantic study region (<code>85°W–10°E</code>, <code>5°S–65°N</code>),
+              recorded sea turtle sightings concentrate in five primary zones: the Bahamas and
+              southeastern U.S. continental shelf, the Caribbean basin, northwestern Atlantic
+              offshore waters, the mid-ocean Azores archipelago, and the eastern Atlantic entrance
+              to the Mediterranean. Nearly all observations fall between <code>10°N</code> and
+              <code>45°N</code>, tracking warm tropical and subtropical circulation.
+            </p>
+            <a href="hotspots.qmd" class="ao-rp-inline-link">Read Full Migration Hotspots Breakdown →</a>
+          </div>
+        </details>
+
+        <!-- SUBSECTION 2 -->
+        <details class="ao-rp-details">
+          <summary class="ao-rp-summary">
+            <span class="ao-rp-chap-num">02</span>
+            <span class="ao-rp-chap-title">Species &amp; Pelagic Ecology</span>
+            <span class="ao-rp-status-pill ao-rp-status-live">OBIS Synthesis</span>
+          </summary>
+          <div class="ao-rp-details-body">
+            <p>
+              Six sea turtle species appear in the Atlantic OBIS archive: loggerhead
+              (<em>Caretta caretta</em>), green (<em>Chelonia mydas</em>), leatherback
+              (<em>Dermochelys coriacea</em>), hawksbill (<em>Eretmochelys imbricata</em>), olive
+              ridley (<em>Lepidochelys olivacea</em>), and Kemp's ridley
+              (<em>Lepidochelys kempii</em>). While adult green and hawksbill turtles are frequently
+              documented near shallow seagrass beds and coral reefs, juvenile loggerheads and
+              pelagic leatherbacks span deep oceanic waters across the basin.
+            </p>
+            <a href="patterns.qmd" class="ao-rp-inline-link">Read Species &amp; Ocean Patterns Notes →</a>
+          </div>
+        </details>
+
+        <!-- SUBSECTION 3 -->
+        <details class="ao-rp-details">
+          <summary class="ao-rp-summary">
+            <span class="ao-rp-chap-num">03</span>
+            <span class="ao-rp-chap-title">Migration, Gyres &amp; Satellite Tracking ("The Lost Years")</span>
+            <span class="ao-rp-status-pill ao-rp-status-course">Coursework Focus</span>
+          </summary>
+          <div class="ao-rp-details-body">
+            <p>
+              Western Atlantic loggerhead hatchlings enter the Florida Current and Gulf Stream,
+              riding the North Atlantic Subtropical Gyre toward pelagic developmental habitats
+              around the Sargasso Sea, the Azores, and Macaronesia before eventually returning to
+              western Atlantic coastal foraging grounds. In the interactive map above, switching on
+              <em>Loggerhead</em> pins highlights how Argos satellite telemetry tags capture both
+              continuous pelagic travel tracks and mid-ocean foraging clusters around the Azores.
+            </p>
+          </div>
+        </details>
+
+        <!-- SUBSECTION 4 -->
+        <details class="ao-rp-details">
+          <summary class="ao-rp-summary">
+            <span class="ao-rp-chap-num">04</span>
+            <span class="ao-rp-chap-title">Threats &amp; Marine Conservation</span>
+            <span class="ao-rp-status-pill ao-rp-status-expand">Expanding Notes</span>
+          </summary>
+          <div class="ao-rp-details-body">
+            <p>
+              Because sea turtles cross international waters and multiple exclusive economic zones,
+              conservation requires basin-scale cooperation. Key pressures explored in marine
+              conservation literature include pelagic longline and gillnet bycatch along productive
+              oceanic fronts, floating plastic debris accumulating in <em>Sargassum</em> nursery
+              mats, coastal artificial lighting and nesting beach erosion, and warming sea surface
+              temperatures shifting seasonal corridors. <em>(Literature notes expanding here.)</em>
+            </p>
+          </div>
+        </details>
+
+        <!-- SUBSECTION 5 -->
+        <details class="ao-rp-details">
+          <summary class="ao-rp-summary">
+            <span class="ao-rp-chap-num">05</span>
+            <span class="ao-rp-chap-title">Journal Club Article &amp; Biology Class Presentation</span>
+            <span class="ao-rp-status-pill ao-rp-status-course">Academic Reading</span>
+          </summary>
+          <div class="ao-rp-details-body">
+            <p>
+              This project grew out of a biology journal club reading and slide presentation
+              examining how researchers study juvenile loggerheads during their open-ocean dispersal
+              phase.
+            </p>
+            <!-- EASY TO UPDATE: Replace or link your PDF slides & exact paper citation anytime -->
+            <div class="ao-rp-resource-placeholder">
+              <span class="ao-rp-mono-label">COURSEWORK ARCHIVE SLOT</span>
+              <p>
+                <strong>Next addition:</strong> Full journal club citation, reading reflection, and
+                downloadable presentation slides can be linked directly in this block.
+              </p>
+            </div>
+          </div>
+        </details>
+
+        <!-- SUBSECTION 6 -->
+        <details class="ao-rp-details">
+          <summary class="ao-rp-summary">
+            <span class="ao-rp-chap-num">06</span>
+            <span class="ao-rp-chap-title">Interactive Data Visualizations &amp; Reproducible Workflow</span>
+            <span class="ao-rp-status-pill ao-rp-status-live">R · Quarto</span>
+          </summary>
+          <div class="ao-rp-details-body">
+            <p>
+              Built in R using <code>tidyverse</code>, <code>ggplot2</code>, <code>leaflet</code>,
+              and <code>plotly</code> inside Quarto. A high-volume static density plot
+              (<code>migration_map.R</code>) preserves the full 120,718-record Atlantic pattern,
+              while a regionally stratified OBIS v3 dataset powers fast browser-side pin filtering,
+              hover cards, and oceanographic depth comparisons.
+            </p>
+            <a href="#interactive-atlas" class="ao-rp-inline-link">Jump Back to Interactive Map ↑</a>
+          </div>
+        </details>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- =====================================================================
+       5. PROJECT ARCHIVE & EXPANDABLE PORTFOLIO CATEGORIES
+       Preserves id="projects" for homepage links. Only honest, existing or
+       clearly labeled coursework / in-progress items are shown.
+       ===================================================================== -->
+  <section id="projects" class="ao-rp-section ao-rp-portfolio-section">
+    <div class="ao-rp-container">
+
+      <div class="ao-rp-section-header">
+        <div>
+          <span class="ao-rp-eyebrow">Growing Portfolio · Filter by Discipline</span>
+          <h2 class="ao-rp-serif-title">Projects, Coursework &amp; Field Pursuits</h2>
+        </div>
+        <p class="ao-rp-header-desc">
+          Organized across four focus areas so new class investigations, R visualizations, sailing
+          routes, and films can be added as they take shape.
+        </p>
+      </div>
+
+      <!-- INTERACTIVE CATEGORY FILTER BAR -->
+      <div class="ao-rp-filter-bar" role="toolbar" aria-label="Filter portfolio items by category">
+        <button type="button" class="ao-rp-filter-btn is-active" data-filter="all">All Work</button>
+        <button type="button" class="ao-rp-filter-btn" data-filter="research">Marine &amp; Coastal Research</button>
+        <button type="button" class="ao-rp-filter-btn" data-filter="dataviz">Data Science &amp; Visualization</button>
+        <button type="button" class="ao-rp-filter-btn" data-filter="scicomm">Science Communication &amp; Docs</button>
+        <button type="button" class="ao-rp-filter-btn" data-filter="exploration">Fieldwork &amp; Exploration</button>
+      </div>
+
+      <!-- PORTFOLIO CARDS GRID
+           HOW TO ADD A NEW PROJECT CARD LATER:
+           Copy any <article class="ao-rp-card" data-category="...">...</article> block below
+           and set data-category to "research", "dataviz", "scicomm", or "exploration". -->
+      <div class="ao-rp-card-grid" id="ao-portfolio-grid">
+
+        <!-- CARD 1: OBIS DATA VISUALIZATION -->
+        <article class="ao-rp-card" data-category="dataviz">
+          <div class="ao-rp-card-media">
+            <img
+              src="migration_map.png"
+              alt="Atlantic sea turtle OBIS observation map between the Bahamas and the Azores"
+              loading="lazy"
+            />
+            <span class="ao-rp-card-badge">Data Visualization · Active</span>
+          </div>
+          <div class="ao-rp-card-body">
+            <span class="ao-rp-card-cat">Data Science &amp; Visualization</span>
+            <h3>Atlantic OBIS Biodiversity &amp; Telemetry Atlas</h3>
+            <p>
+              Interactive Leaflet point-level explorer, Plotly species/depth graphics, and static
+              <code>ggplot2</code> density mapping of public sea turtle records in R.
+            </p>
+            <a href="#interactive-atlas" class="ao-rp-card-link">Explore Interactive Atlas ↑</a>
+          </div>
+        </article>
+
+        <!-- CARD 2: LOGGERHEAD COURSEWORK & JOURNAL CLUB -->
+        <article class="ao-rp-card" data-category="research">
+          <div class="ao-rp-card-media">
+            <img
+              src="images/BE04FF67-6B3F-45DE-9552-0C05958CDB31.jpeg"
+              alt="Sea turtle swimming through sunlit turquoise coastal water"
+              loading="lazy"
+            />
+            <span class="ao-rp-card-badge">Biology Coursework</span>
+          </div>
+          <div class="ao-rp-card-body">
+            <span class="ao-rp-card-cat">Marine &amp; Coastal Research</span>
+            <h3>Lost Years of Loggerheads — Literature &amp; Presentation</h3>
+            <p>
+              Undergraduate journal club literature review and biology class presentation exploring
+              trans-Atlantic juvenile loggerhead dispersal and gyre ecology.
+            </p>
+            <a href="#turtle-investigation" class="ao-rp-card-link">View Study Framework ↑</a>
+          </div>
+        </article>
+
+        <!-- CARD 3: 2029 ATLANTIC EXPEDITION PLANNING -->
+        <article class="ao-rp-card" data-category="exploration">
+          <div class="ao-rp-card-media">
+            <img
+              src="images/horizon-expedition.jpg"
+              alt="Sailboat crossing open ocean swells toward a warm sunlit horizon"
+              loading="lazy"
+            />
+            <span class="ao-rp-card-badge">Route Planning · In Progress</span>
+          </div>
+          <div class="ao-rp-card-body">
+            <span class="ao-rp-card-cat">Fieldwork &amp; Exploration</span>
+            <h3>The 2029 Atlantic Expedition — Passage Concept</h3>
+            <p>
+              Long-term offshore sailing route planning from Freeport, Bahamas toward the Azores,
+              connecting seamanship and captain's license training with ocean observation.
+            </p>
+            <a href="index.qmd#on-the-horizon" class="ao-rp-card-link">See Featured Pursuit →</a>
+          </div>
+        </article>
+
+        <!-- CARD 4: VISUAL STORYTELLING & DOCUMENTARIES -->
+        <article class="ao-rp-card" data-category="scicomm">
+          <div class="ao-rp-card-media">
+            <img
+              src="images/coastal-peaks.jpg"
+              alt="Lush volcanic island cliffs meeting deep Atlantic ocean water"
+              loading="lazy"
+            />
+            <span class="ao-rp-card-badge">In Development</span>
+          </div>
+          <div class="ao-rp-card-body">
+            <span class="ao-rp-card-cat">Science Communication &amp; Documentaries</span>
+            <h3>Ocean Stories, Photography &amp; Visual Journal</h3>
+            <p>
+              Developing photography, written dispatches, and future documentary storytelling around
+              coastal communities, life afloat, and marine conservation.
+            </p>
+            <a href="stories.qmd" class="ao-rp-card-link">Visit the Journal →</a>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- =====================================================================
+       6. CURRENT CURIOSITIES & FUTURE RESEARCH DIRECTIONS
+       ===================================================================== -->
+  <section id="curiosities" class="ao-rp-section ao-rp-curiosities-section">
+    <div class="ao-rp-container">
+
+      <div class="ao-rp-curiosities-box">
+        <div class="ao-rp-curiosities-intro">
+          <span class="ao-rp-script-accent">On the Horizon</span>
+          <h2 class="ao-rp-serif-title">Current Curiosities &amp; Future Questions</h2>
+          <p>
+            As an undergraduate marine biology student building skills in R, ocean data, and
+            seamanship, these are a few questions and project ideas currently in my notebook:
+          </p>
+        </div>
+
+        <!-- EDITABLE CURIOSITIES LIST -->
+        <div class="ao-rp-curiosities-grid">
+          <div class="ao-rp-curiosity-item">
+            <span class="ao-rp-mono-label">01 · OCEANOGRAPHY &amp; R</span>
+            <h3>Currents, Fronts &amp; Pelagic Habitat</h3>
+            <p>
+              Overlaying sea surface temperature and Gulf Stream / North Atlantic Gyre current
+              vectors onto biodiversity occurrence maps.
+            </p>
+          </div>
+
+          <div class="ao-rp-curiosity-item">
+            <span class="ao-rp-mono-label">02 · BIO-LOGGING &amp; METHODS</span>
+            <h3>How We Track Life Offshore</h3>
+            <p>
+              Learning how satellite tags, acoustic receivers, and environmental DNA complement
+              traditional vessel and coastal surveys.
+            </p>
+          </div>
+
+          <div class="ao-rp-curiosity-item">
+            <span class="ao-rp-mono-label">03 · SAILING &amp; CITIZEN SCIENCE</span>
+            <h3>Observations Under Sail</h3>
+            <p>
+              Exploring ways offshore sailors can contribute standardized wildlife sightings,
+              <em>Sargassum</em> notes, or surface water observations on passage.
+            </p>
+          </div>
+
+          <div class="ao-rp-curiosity-item">
+            <span class="ao-rp-mono-label">04 · HUMAN &amp; OCEAN STORIES</span>
+            <h3>Visual Science Communication</h3>
+            <p>
+              Connecting quantitative data graphics with film and photography that highlight the
+              coastal communities whose livelihoods depend on healthy seas.
+            </p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- COHESIVE COASTAL NAVY FOOTER -->
+  <footer class="ao-rp-footer">
+    <div class="ao-rp-container ao-rp-footer-inner">
+      <div>
+        <a href="index.qmd" class="ao-rp-footer-brand">Avalee Offshore</a>
+        <span class="ao-rp-footer-sep">·</span>
+        <span class="ao-rp-footer-tag">Sailing · Marine Research · Exploration · Storytelling</span>
+      </div>
+      <div class="ao-rp-footer-links">
+        <a href="index.qmd">Home</a>
+        <a href="about.qmd">About</a>
+        <a href="research.qmd">Research &amp; Projects</a>
+        <a href="stories.qmd">Journal</a>
+      </div>
+    </div>
+  </footer>
+
+</div>
+
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const buttons = document.querySelectorAll(".ao-rp-filter-btn");
+    const cards = document.querySelectorAll(".ao-rp-card");
+
+    buttons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const filter = btn.getAttribute("data-filter");
+        buttons.forEach((b) => b.classList.remove("is-active"));
+        btn.classList.add("is-active");
+
+        cards.forEach((card) => {
+          const cat = card.getAttribute("data-category");
+          if (filter === "all" || cat === filter) {
+            card.style.display = "flex";
+          } else {
+            card.style.display = "none";
+          }
+        });
+      });
+    });
+  });
+</script>
+
+<style>
+  :root {
+    --ao-deep-navy: #14354b;
+    --ao-coastal-navy: #1d4962;
+    --ao-ocean-blue: #34627c;
+    --ao-blue-grey: #537082;
+    --ao-turquoise: #167c88;
+    --ao-parchment: #f7f3ea;
+    --ao-cream-bg: #fcfaf5;
+    --ao-mist-bg: #eef4f5;
+    --ao-bluegrey-bg: #e5eff1;
+    --ao-border-warm: #dfd6c5;
+    --ao-border-soft: #cfe0e3;
+    --ao-coral: #d47451;
+
+    --ao-font-script: "Sacramento", cursive;
+    --ao-font-display: "Instrument Serif", Georgia, serif;
+    --ao-font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --ao-font-mono: "Azeret Mono", ui-monospace, SFMono-Regular, monospace;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--ao-cream-bg);
+    color: var(--ao-deep-navy);
+    font-family: var(--ao-font-sans);
+    margin: 0;
+    overflow-x: hidden;
+  }
+
+  #quarto-content > * {
+    padding-top: 0 !important;
+  }
+
+  #quarto-document-content,
+  main.content {
+    margin-bottom: 0 !important;
+    padding-bottom: 0 !important;
+  }
+
+  .ao-rp-container {
+    position: relative;
+    z-index: 2;
+    max-width: min(94vw, 1280px);
+    margin: 0 auto;
+    padding: 0 clamp(1.25rem, 2.8vw, 2.5rem);
+  }
+
+  /* =====================================================================
+     1. HERO BANNER
+     ===================================================================== */
+  .ao-rp-hero {
+    position: relative;
+    min-height: clamp(420px, 62vh, 590px);
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    background-color: var(--ao-deep-navy);
+    border-bottom: 1px solid var(--ao-border-warm);
+  }
+
+  .ao-rp-hero-media {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+  }
+
+  .ao-rp-hero-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 46%;
+    display: block;
+  }
+
+  .ao-rp-hero-scrim {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      108deg,
+      rgba(12, 36, 52, 0.84) 0%,
+      rgba(16, 50, 70, 0.68) 52%,
+      rgba(20, 62, 82, 0.48) 100%
+    );
+  }
+
+  .ao-rp-hero-inner {
+    padding-top: clamp(3.4rem, 7vh, 5rem);
+    padding-bottom: clamp(3.2rem, 6.5vh, 4.6rem);
+    color: #ffffff;
+  }
+
+  .ao-rp-hero-kicker {
+    display: inline-block;
+    font-family: var(--ao-font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: #bce0dc;
+    margin-bottom: 0.75rem;
+  }
+
+  .ao-rp-hero-title {
+    font-family: var(--ao-font-display) !important;
+    font-size: clamp(3.2rem, 6vw, 4.9rem);
+    font-weight: 400;
+    line-height: 1;
+    color: #ffffff !important;
+    margin: 0 0 1.1rem;
+    text-shadow: 0 4px 22px rgba(7, 25, 38, 0.35);
+  }
+
+  .ao-rp-hero-lead {
+    max-width: 680px;
+    font-size: clamp(1rem, 1.18vw, 1.12rem);
+    line-height: 1.78;
+    color: rgba(252, 250, 245, 0.94);
+    margin: 0 0 1.9rem;
+  }
+
+  .ao-rp-jump-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+
+  .ao-rp-jump-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.52rem 1.05rem;
+    border-radius: 999px;
+    font-size: 0.76rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #fcfaf5 !important;
+    background: rgba(252, 250, 245, 0.13);
+    border: 1px solid rgba(252, 250, 245, 0.3);
+    backdrop-filter: blur(8px);
+    text-decoration: none !important;
+    transition: background 0.2s ease, transform 0.2s ease;
+  }
+
+  .ao-rp-jump-pill:hover {
+    background: rgba(252, 250, 245, 0.24);
+    transform: translateY(-1px);
+  }
+
+  .ao-rp-jump-primary {
+    background: var(--ao-coral);
+    border-color: var(--ao-coral);
+  }
+
+  .ao-rp-jump-primary:hover {
+    background: #c16340;
+  }
+
+  /* =====================================================================
+     SHARED SECTIONS & TYPOGRAPHY
+     ===================================================================== */
+  .ao-rp-section {
+    position: relative;
+    padding: clamp(4rem, 6.5vw, 5.6rem) 0;
+  }
+
+  .ao-rp-eyebrow {
+    display: inline-block;
+    font-family: var(--ao-font-mono);
+    font-size: 0.69rem;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--ao-turquoise);
+    margin-bottom: 0.55rem;
+  }
+
+  .ao-rp-serif-title {
+    font-family: var(--ao-font-display) !important;
+    font-size: clamp(2.35rem, 4.2vw, 3.35rem);
+    font-weight: 400;
+    line-height: 1.06;
+    color: var(--ao-deep-navy) !important;
+    margin: 0;
+  }
+
+  .ao-rp-serif-title em {
+    color: var(--ao-ocean-blue);
+    font-style: italic;
+  }
+
+  .ao-rp-mono-label {
+    display: block;
+    font-family: var(--ao-font-mono);
+    font-size: 0.66rem;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    color: var(--ao-turquoise);
+    margin-bottom: 0.35rem;
+  }
+
+  .ao-rp-section-header {
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 2.2rem;
+    align-items: end;
+    margin-bottom: 2.4rem;
+  }
+
+  .ao-rp-header-desc {
+    margin: 0;
+    font-size: 0.98rem;
+    line-height: 1.72;
+    color: var(--ao-blue-grey);
+  }
+
+  /* =====================================================================
+     2. FEATURED INVESTIGATION SECTION
+     ===================================================================== */
+  .ao-rp-featured-section {
+    background-color: var(--ao-parchment);
+    border-bottom: 1px solid var(--ao-border-warm);
+    overflow: hidden;
+  }
+
+  .ao-rp-chart-bg {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background-image: url("images/about-chart-bg.jpg");
+    background-size: cover;
+    background-position: center;
+    opacity: 0.32;
+    pointer-events: none;
+  }
+
+  .ao-rp-featured-header {
+    margin-bottom: 2rem;
+  }
+
+  .ao-rp-featured-grid {
+    display: grid;
+    grid-template-columns: 1.06fr 0.94fr;
+    gap: clamp(2rem, 3.8vw, 3.5rem);
+    align-items: center;
+  }
+
+  .ao-rp-badge-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .ao-rp-tag {
+    font-family: var(--ao-font-mono);
+    font-size: 0.66rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.36rem 0.78rem;
+    border-radius: 999px;
+  }
+
+  .ao-rp-tag-teal {
+    background: rgba(22, 124, 136, 0.12);
+    color: var(--ao-turquoise);
+    border: 1px solid rgba(22, 124, 136, 0.28);
+  }
+
+  .ao-rp-tag-sand {
+    background: rgba(252, 250, 245, 0.85);
+    color: var(--ao-coastal-navy);
+    border: 1px solid var(--ao-border-warm);
+  }
+
+  .ao-rp-lead-text {
+    font-size: 1.07rem;
+    line-height: 1.8;
+    color: var(--ao-deep-navy);
+    margin: 0 0 1rem;
+  }
+
+  .ao-rp-body-text {
+    font-size: 0.97rem;
+    line-height: 1.78;
+    color: #385161;
+    margin: 0 0 1.6rem;
+  }
+
+  .ao-rp-stat-strip {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.85rem;
+    padding: 1.05rem 1.15rem;
+    background: rgba(252, 250, 245, 0.88);
+    border: 1px solid var(--ao-border-warm);
+    border-radius: 12px;
+    margin-bottom: 1.7rem;
+  }
+
+  .ao-rp-stat-num {
+    display: block;
+    font-family: var(--ao-font-display);
+    font-size: 1.7rem;
+    line-height: 1.05;
+    color: var(--ao-deep-navy);
+  }
+
+  .ao-rp-stat-label {
+    display: block;
+    font-size: 0.75rem;
+    color: var(--ao-blue-grey);
+    margin-top: 0.2rem;
+  }
+
+  .ao-rp-cta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.85rem;
+  }
+
+  .ao-rp-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.82rem 1.5rem;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    text-decoration: none !important;
+    transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .ao-rp-btn-coral {
+    background: var(--ao-coral);
+    color: #ffffff !important;
+    box-shadow: 0 8px 20px rgba(20, 53, 75, 0.16);
+  }
+
+  .ao-rp-btn-coral:hover {
+    background: #c16340;
+    transform: translateY(-2px);
+  }
+
+  .ao-rp-btn-outline {
+    background: rgba(252, 250, 245, 0.9);
+    color: var(--ao-deep-navy) !important;
+    border: 1.5px solid var(--ao-coastal-navy);
+  }
+
+  .ao-rp-btn-outline:hover {
+    background: #ffffff;
+    transform: translateY(-2px);
+  }
+
+  .ao-rp-map-card {
+    background: #ffffff;
+    border: 1px solid var(--ao-border-warm);
+    border-radius: 16px;
+    padding: 0.95rem;
+    box-shadow: 0 20px 44px rgba(20, 53, 75, 0.1);
+  }
+
+  .ao-rp-static-map-img {
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+    display: block;
+  }
+
+  .ao-rp-map-card-footer {
+    padding: 0.95rem 0.35rem 0.25rem;
+  }
+
+  .ao-rp-map-card-note {
+    font-size: 0.85rem;
+    line-height: 1.55;
+    color: var(--ao-blue-grey);
+    margin: 0.25rem 0 0.75rem;
+  }
+
+  .ao-rp-subpage-links {
+    display: flex;
+    gap: 1.25rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+  }
+
+  .ao-rp-subpage-links a {
+    color: var(--ao-turquoise) !important;
+    text-decoration: none !important;
+  }
+
+  .ao-rp-subpage-links a:hover {
+    text-decoration: underline !important;
+  }
+
+  /* =====================================================================
+     3. INTERACTIVE OBIS ATLAS & PLOTLY GRAPHICS
+     ===================================================================== */
+  .ao-rp-atlas-section {
+    background-color: var(--ao-mist-bg);
+    border-bottom: 1px solid var(--ao-border-soft);
+  }
+
+  .ao-rp-map-frame {
+    background: #ffffff;
+    border: 1px solid var(--ao-border-soft);
+    border-radius: 18px;
+    padding: 0.85rem;
+    box-shadow: 0 22px 48px rgba(20, 53, 75, 0.09);
+  }
+
+  .ao-rp-map-frame .leaflet-container {
+    border-radius: 12px;
+    font-family: var(--ao-font-sans);
+  }
+
+  .ao-rp-map-legend-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.8rem 0.5rem 0.2rem;
+    font-size: 0.82rem;
+    color: var(--ao-blue-grey);
+  }
+
+  .ao-rp-method-callout {
+    margin-top: 1.5rem;
+    background: #fcfaf5;
+    border: 1px solid var(--ao-border-warm);
+    border-left: 4px solid var(--ao-turquoise);
+    border-radius: 12px;
+    padding: 1.25rem 1.5rem;
+  }
+
+  .ao-rp-method-title {
+    font-family: var(--ao-font-mono);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ao-deep-navy);
+    margin-bottom: 0.65rem;
+  }
+
+  .ao-rp-method-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+  }
+
+  .ao-rp-method-grid p {
+    margin: 0;
+    font-size: 0.88rem;
+    line-height: 1.65;
+    color: #385161;
+  }
+
+  .ao-rp-charts-subheader {
+    margin: 3.2rem 0 1.4rem;
+  }
+
+  .ao-rp-charts-heading {
+    font-family: var(--ao-font-display) !important;
+    font-size: clamp(1.85rem, 3vw, 2.45rem);
+    font-weight: 400;
+    color: var(--ao-deep-navy) !important;
+    margin: 0;
+  }
+
+  .ao-rp-charts-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .ao-rp-chart-card {
+    background: #ffffff;
+    border: 1px solid var(--ao-border-soft);
+    border-radius: 16px;
+    padding: 1.35rem 1.4rem 1rem;
+    box-shadow: 0 12px 30px rgba(20, 53, 75, 0.05);
+  }
+
+  .ao-rp-chart-card-head h4 {
+    font-family: var(--ao-font-display) !important;
+    font-size: 1.55rem;
+    font-weight: 400;
+    color: var(--ao-deep-navy) !important;
+    margin: 0 0 0.35rem;
+  }
+
+  .ao-rp-chart-card-head p {
+    font-size: 0.88rem;
+    line-height: 1.6;
+    color: var(--ao-blue-grey);
+    margin: 0 0 0.6rem;
+  }
+
+  /* =====================================================================
+     4. EXPANDABLE INVESTIGATION CHAPTERS
+     ===================================================================== */
+  .ao-rp-chapters-section {
+    background-color: var(--ao-cream-bg);
+    border-bottom: 1px solid var(--ao-border-warm);
+  }
+
+  .ao-rp-accordion-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+  }
+
+  .ao-rp-details {
+    background: #ffffff;
+    border: 1px solid var(--ao-border-warm);
+    border-radius: 14px;
+    overflow: hidden;
+    transition: box-shadow 0.2s ease, border-color 0.2s ease;
+  }
+
+  .ao-rp-details[open] {
+    border-color: var(--ao-turquoise);
+    box-shadow: 0 12px 28px rgba(20, 53, 75, 0.07);
+  }
+
+  .ao-rp-summary {
+    list-style: none;
+    display: grid;
+    grid-template-columns: 44px 1fr auto;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.15rem 1.4rem;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .ao-rp-summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .ao-rp-chap-num {
+    font-family: var(--ao-font-mono);
+    font-size: 0.78rem;
+    color: var(--ao-turquoise);
+    font-weight: 600;
+  }
+
+  .ao-rp-chap-title {
+    font-family: var(--ao-font-display);
+    font-size: 1.48rem;
+    color: var(--ao-deep-navy);
+    line-height: 1.2;
+  }
+
+  .ao-rp-status-pill {
+    font-family: var(--ao-font-mono);
+    font-size: 0.64rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.3rem 0.7rem;
+    border-radius: 999px;
+  }
+
+  .ao-rp-status-live {
+    background: rgba(22, 124, 136, 0.12);
+    color: var(--ao-turquoise);
+  }
+
+  .ao-rp-status-course {
+    background: rgba(212, 116, 81, 0.13);
+    color: #b45735;
+  }
+
+  .ao-rp-status-expand {
+    background: #f3efe6;
+    color: var(--ao-blue-grey);
+  }
+
+  .ao-rp-details-body {
+    padding: 0 1.4rem 1.35rem calc(44px + 2.4rem);
+    font-size: 0.96rem;
+    line-height: 1.78;
+    color: #385161;
+  }
+
+  .ao-rp-details-body p {
+    margin: 0 0 0.85rem;
+  }
+
+  .ao-rp-inline-link {
+    display: inline-block;
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ao-turquoise) !important;
+    text-decoration: none !important;
+  }
+
+  .ao-rp-inline-link:hover {
+    text-decoration: underline !important;
+  }
+
+  .ao-rp-resource-placeholder {
+    margin-top: 0.75rem;
+    padding: 0.95rem 1.15rem;
+    background: var(--ao-parchment);
+    border: 1px dashed #c7bca8;
+    border-radius: 10px;
+  }
+
+  .ao-rp-resource-placeholder p {
+    margin: 0;
+    font-size: 0.88rem;
+  }
+
+  /* =====================================================================
+     5. PROJECT ARCHIVE CARDS & FILTER BAR
+     ===================================================================== */
+  .ao-rp-portfolio-section {
+    background-color: var(--ao-bluegrey-bg);
+    border-bottom: 1px solid var(--ao-border-soft);
+  }
+
+  .ao-rp-filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+    margin-bottom: 2rem;
+  }
+
+  .ao-rp-filter-btn {
+    appearance: none;
+    background: rgba(255, 255, 255, 0.78);
+    border: 1px solid var(--ao-border-soft);
+    color: var(--ao-coastal-navy);
+    border-radius: 999px;
+    padding: 0.52rem 1.08rem;
+    font-family: var(--ao-font-sans);
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .ao-rp-filter-btn:hover {
+    background: #ffffff;
+    border-color: var(--ao-turquoise);
+  }
+
+  .ao-rp-filter-btn.is-active {
+    background: var(--ao-deep-navy);
+    border-color: var(--ao-deep-navy);
+    color: #ffffff;
+  }
+
+  .ao-rp-card-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.65rem;
+  }
+
+  .ao-rp-card {
+    display: flex;
+    flex-direction: column;
+    background: #ffffff;
+    border: 1px solid var(--ao-border-soft);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 14px 32px rgba(20, 53, 75, 0.06);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  .ao-rp-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 40px rgba(20, 53, 75, 0.11);
+  }
+
+  .ao-rp-card-media {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    background: #eae4d8;
+    overflow: hidden;
+  }
+
+  .ao-rp-card-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.5s ease;
+  }
+
+  .ao-rp-card:hover .ao-rp-card-media img {
+    transform: scale(1.03);
+  }
+
+  .ao-rp-card-badge {
+    position: absolute;
+    top: 0.85rem;
+    left: 0.85rem;
+    background: rgba(20, 53, 75, 0.86);
+    color: #ffffff;
+    font-family: var(--ao-font-mono);
+    font-size: 0.62rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.32rem 0.68rem;
+    border-radius: 999px;
+    backdrop-filter: blur(6px);
+  }
+
+  .ao-rp-card-body {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 1.4rem 1.5rem 1.5rem;
+  }
+
+  .ao-rp-card-cat {
+    font-family: var(--ao-font-mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ao-turquoise);
+    margin-bottom: 0.4rem;
+  }
+
+  .ao-rp-card-body h3 {
+    font-family: var(--ao-font-display) !important;
+    font-size: 1.62rem;
+    font-weight: 400;
+    line-height: 1.15;
+    color: var(--ao-deep-navy) !important;
+    margin: 0 0 0.6rem;
+  }
+
+  .ao-rp-card-body p {
+    font-size: 0.93rem;
+    line-height: 1.68;
+    color: var(--ao-blue-grey);
+    margin: 0 0 1.15rem;
+    flex: 1;
+  }
+
+  .ao-rp-card-link {
+    align-self: flex-start;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ao-coastal-navy) !important;
+    text-decoration: none !important;
+    border-bottom: 1.5px solid var(--ao-coral);
+    padding-bottom: 0.18rem;
+  }
+
+  .ao-rp-card-link:hover {
+    color: var(--ao-turquoise) !important;
+  }
+
+  /* =====================================================================
+     6. CURRENT CURIOSITIES & FOOTER
+     ===================================================================== */
+  .ao-rp-curiosities-section {
+    background-color: var(--ao-parchment);
+  }
+
+  .ao-rp-curiosities-box {
+    background: #fcfaf5;
+    border: 1px solid var(--ao-border-warm);
+    border-radius: 20px;
+    padding: clamp(2rem, 4vw, 3.2rem);
+    box-shadow: 0 16px 38px rgba(20, 53, 75, 0.05);
+  }
+
+  .ao-rp-script-accent {
+    display: inline-block;
+    font-family: var(--ao-font-script);
+    font-size: 2.2rem;
+    line-height: 0.95;
+    color: var(--ao-turquoise);
+    transform: rotate(-1.5deg);
+    margin-bottom: 0.25rem;
+  }
+
+  .ao-rp-curiosities-intro p {
+    max-width: 660px;
+    font-size: 0.98rem;
+    line-height: 1.72;
+    color: var(--ao-blue-grey);
+    margin: 0.75rem 0 2rem;
+  }
+
+  .ao-rp-curiosities-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.4rem;
+  }
+
+  .ao-rp-curiosity-item {
+    padding: 1.2rem 1.3rem;
+    background: var(--ao-parchment);
+    border: 1px solid var(--ao-border-warm);
+    border-radius: 12px;
+  }
+
+  .ao-rp-curiosity-item h3 {
+    font-family: var(--ao-font-display) !important;
+    font-size: 1.42rem;
+    font-weight: 400;
+    color: var(--ao-deep-navy) !important;
+    margin: 0.15rem 0 0.4rem;
+  }
+
+  .ao-rp-curiosity-item p {
+    margin: 0;
+    font-size: 0.9rem;
+    line-height: 1.65;
+    color: #385161;
+  }
+
+  .ao-rp-footer {
+    background-color: var(--ao-deep-navy);
+    color: rgba(252, 250, 245, 0.88);
+    padding: 2.3rem 0;
+  }
+
+  .ao-rp-footer-inner {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1.2rem;
+  }
+
+  .ao-rp-footer-brand {
+    font-family: var(--ao-font-script);
+    font-size: 1.95rem;
+    color: #ffffff !important;
+    text-decoration: none !important;
+  }
+
+  .ao-rp-footer-sep {
+    margin: 0 0.55rem;
+    opacity: 0.5;
+  }
+
+  .ao-rp-footer-tag {
+    font-size: 0.84rem;
+    color: rgba(252, 250, 245, 0.76);
+  }
+
+  .ao-rp-footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.4rem;
+  }
+
+  .ao-rp-footer-links a {
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgba(252, 250, 245, 0.88) !important;
+    text-decoration: none !important;
+  }
+
+  .ao-rp-footer-links a:hover {
+    color: #bce0dc !important;
+  }
+
+  /* =====================================================================
+     RESPONSIVE BREAKPOINTS
+     ===================================================================== */
+  @media (max-width: 980px) {
+    .ao-rp-section-header,
+    .ao-rp-featured-grid,
+    .ao-rp-charts-grid,
+    .ao-rp-method-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .ao-rp-card-grid,
+    .ao-rp-curiosities-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 680px) {
+    .ao-rp-stat-strip {
+      grid-template-columns: 1fr;
+    }
+
+    .ao-rp-summary {
+      grid-template-columns: 34px 1fr;
+    }
+
+    .ao-rp-status-pill {
+      grid-column: 2;
+      justify-self: start;
+    }
+
+    .ao-rp-details-body {
+      padding: 0 1.15rem 1.2rem;
+    }
+  }
+</style>
+```
