@@ -1,0 +1,79 @@
+---
+pagetitle: "Freeport, Bahamas — Avalee Offshore"
+page-layout: custom
+toc: false
+anchor-sections: false
+---
+
+```{=html}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../journal.css">
+
+<div class="jn-entry-page">
+  <div class="jn-entry-container">
+
+    <a href="../../stories.qmd#postcard-bahamas" class="jn-entry-backlink">
+      ← Back to Bahamas Postcard
+    </a>
+
+    <article class="jn-entry-sheet">
+      <div class="jn-entry-dateline">
+        <span>Freeport, Bahamas</span>
+        <span>·</span>
+        <span>26°32'N · 78°42'W</span>
+      </div>
+
+      <h1 class="jn-entry-title">Freeport, Bahamas</h1>
+
+      <figure class="jn-entry-figure">
+        <img
+          src="../../images/IMG_2631.JPEG"
+          alt="Snorkeling together in clear turquoise water in the Bahamas"
+        />
+      </figure>
+
+      <div class="jn-entry-prose">
+        <p>
+          <em>[Add your Bahamas story and field notes here in <code>journal/entries/bahamas-clear-water-dispatch.qmd</code> whenever you're ready.]</em>
+        </p>
+      </div>
+
+      <div class="jn-entry-photo-grid">
+        <figure class="jn-entry-figure">
+          <img
+            src="../../images/IMG_2164.jpg"
+            alt="Running onto white sand between weathered wooden pier pilings in clear turquoise water"
+          />
+        </figure>
+
+        <figure class="jn-entry-figure">
+          <img
+            src="../../images/IMG_2017.jpg"
+            alt="Riding an inflatable tender across turquoise harbor water in the Bahamas"
+          />
+        </figure>
+      </div>
+
+      <div class="jn-entry-photo-grid">
+        <figure class="jn-entry-figure">
+          <img
+            src="../../images/IMG_2007.jpg"
+            alt="Stepping across coastal rocks beside bright turquoise Bahamas water"
+          />
+        </figure>
+
+        <figure class="jn-entry-figure">
+          <img
+            src="../../images/BE04FF67-6B3F-45DE-9552-0C05958CDB31.jpeg"
+            alt="Green sea turtle gliding over shallow sunlit sand"
+          />
+        </figure>
+      </div>
+
+    </article>
+
+  </div>
+</div>
+```

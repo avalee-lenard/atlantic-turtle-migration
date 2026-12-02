@@ -1,0 +1,53 @@
+---
+pagetitle: "Upcoming Journal Entry Slot — Avalee Offshore"
+page-layout: custom
+toc: false
+anchor-sections: false
+---
+
+```{=html}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Special+Elite&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../journal.css">
+
+<div class="jn-entry-page">
+  <div class="jn-entry-container">
+
+    <a href="../../stories.qmd#postcard-collection" class="jn-entry-backlink">
+      ← Return to Journal Atlas &amp; Postcards
+    </a>
+
+    <article class="jn-entry-sheet">
+      <div class="jn-template-banner">
+        <strong>UPCOMING JOURNAL ENTRY SLOT:</strong> This placeholder page keeps every postcard entry link live while you write future dispatches. To turn any slot into a dedicated post, copy <code>journal/entry-template.qmd</code> into <code>journal/entries/your-post-name.qmd</code> and update the entry's <code>href</code> in <code>journal/journal-data.js</code>.
+      </div>
+
+      <div class="jn-entry-dateline">
+        <span>[Future Dispatch]</span>
+        <span>·</span>
+        <span>[Destination &amp; Coordinates]</span>
+      </div>
+
+      <h1 class="jn-entry-title">Journal Dispatch Sleeve — Ready for Your Story</h1>
+      <p class="jn-entry-subtitle">Each individual post supports a full title, date &amp; coordinates, large framed photographs with captions, long-form narrative, optional maps, and embedded film.</p>
+
+      <figure class="jn-entry-figure">
+        <div class="jn-photo-placeholder" style="aspect-ratio: 16 / 9;">
+          <span class="jn-placeholder-code">PHOTOGRAPH &amp; MEDIA FRAME</span>
+          <span class="jn-placeholder-text">Reserved for future travel photography, captions, maps, and field notes</span>
+        </div>
+        <figcaption>[Handwritten-style caption appears beneath each photograph.]</figcaption>
+      </figure>
+
+      <div class="jn-entry-prose">
+        <p>
+          <em>No fabricated travel stories have been added here — this clean archival sleeve is ready whenever you publish your next entry.</em>
+        </p>
+      </div>
+
+    </article>
+
+  </div>
+</div>
+```

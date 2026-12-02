@@ -112,43 +112,54 @@ anchor-sections: false
        - Update destination link ("voyages.qmd") if needed
        ===================================================================== -->
   <section id="on-the-horizon" class="ao-section ao-horizon-feature">
-    <div class="ao-container">
+    <div class="ao-horizon-ocean-bg" aria-hidden="true">
+      <img
+        src="images/about-turquoise-water.jpg"
+        alt=""
+        class="ao-horizon-ocean-img"
+        loading="lazy"
+      />
+      <div class="ao-horizon-ocean-scrim"></div>
+    </div>
+
+    <div class="ao-container ao-horizon-inner">
 
       <div class="ao-horizon-header ao-reveal">
-        <div class="ao-horizon-kicker">
-          <span class="ao-coral-line" aria-hidden="true"></span>
-          <span>Featured Pursuit</span>
-        </div>
         <h2 class="ao-horizon-title">On the Horizon</h2>
         <p class="ao-horizon-subtitle"><em>Current pursuits and the adventures ahead.</em></p>
       </div>
 
       <div class="ao-horizon-card ao-reveal">
-        <!-- FEATURED EXPEDITION VISUAL -->
+        <div class="ao-horizon-chart-bg" aria-hidden="true"></div>
+
+        <!-- FEATURED EXPEDITION VISUAL (2027 HYLAS ROUTE MAP ON BEIGE CHART MAT) -->
         <div class="ao-horizon-visual">
+          <span class="ao-horizon-badge">2027 · Step One Passage</span>
           <img
-            src="images/horizon-expedition.jpg"
-            alt="Sailboat heeling across open ocean water toward a warm sunlit horizon"
+            src="images/hylas-2027-route.png"
+            alt="Nautical route map showing a 42-foot Hylas sailboat crossing the Gulf Stream from Freeport, Bahamas toward Miami, rounding the Florida Keys, and sailing up the west coast of Florida to Tampa Bay"
             class="ao-horizon-img"
           />
-          <span class="ao-horizon-badge">2029 · Offshore Expedition</span>
         </div>
 
         <!-- FEATURED EXPEDITION DETAILS -->
         <div class="ao-horizon-body">
-          <span class="ao-horizon-label">Major Project Preview</span>
-          <h3 class="ao-expedition-name">The 2029 Atlantic Expedition</h3>
+          <span class="ao-horizon-label">Upcoming Sailing Passage · 42' Hylas</span>
+          <h3 class="ao-expedition-name">Bringing the Hylas Home: Bahamas to Tampa Bay</h3>
 
           <!-- EDIT YOUR EXPEDITION PREVIEW STORY HERE -->
           <p class="ao-horizon-preview">
-            Your words here
+            In 2027, we're moving a 42-foot Hylas sailboat from Freeport, Bahamas back to Florida's
+            Tampa Bay area—crossing the Gulf Stream toward Miami, sailing south and around the
+            Florida Keys, and running north up Florida's west coast. It marks Step One toward our
+            larger 2029 Atlantic sailing and marine research expedition.
           </p>
 
           <div class="ao-horizon-footer">
             <a href="research.qmd#projects" class="ao-btn ao-btn-coral">
-              Follow the Expedition <span aria-hidden="true">→</span>
+              Explore Research &amp; Projects <span aria-hidden="true">→</span>
             </a>
-            <span class="ao-horizon-note">Full route &amp; project log on Projects</span>
+            <span class="ao-horizon-note">Step 1 of the 2029 Expedition</span>
           </div>
         </div>
       </div>
@@ -196,110 +207,6 @@ anchor-sections: false
         </div>
       </div>
 
-    </div>
-  </section>
-
-
-  <!-- =====================================================================
-       5. VISUAL FIELD DISPATCHES — COASTAL, WILDLIFE & TRAIL PHOTO DIARY
-       Inspired by editorial travel & marine-storytelling galleries; uses your
-       existing repository photography and links into your main sections.
-       ===================================================================== -->
-  <section id="field-dispatches" class="ao-section ao-section-cream ao-dispatches-section">
-    <div class="ao-container">
-      <div class="ao-dispatches-header ao-reveal">
-        <div>
-          <span class="ao-eyebrow">Visual Notebook</span>
-          <h2 class="ao-serif-heading">From offshore waters to <em>coastal ridges.</em></h2>
-        </div>
-        <p class="ao-dispatches-lead">
-          Field moments across marine wildlife encounters, volcanic island coasts, and high-ridge trails.
-        </p>
-      </div>
-
-      <div class="ao-dispatches-grid ao-reveal">
-        <a href="research.qmd" class="ao-dispatch-card">
-          <div class="ao-dispatch-media">
-            <img
-              src="images/hero-ocean.jpg"
-              alt="Dolphin leaping above deep blue offshore water with coastal mountains on the horizon"
-              loading="lazy"
-            />
-          </div>
-          <div class="ao-dispatch-meta">01 · MARINE WILDLIFE &amp; SCIENCE</div>
-          <h3>Pelagic Encounters &amp; Biodiversity</h3>
-          <p>Documenting marine species movement and ocean conservation across open water.</p>
-        </a>
-
-        <a href="research.qmd#projects" class="ao-dispatch-card">
-          <div class="ao-dispatch-media">
-            <img
-              src="images/coastal-peaks.jpg"
-              alt="Lush green volcanic sea cliffs dropping into Atlantic surf under dramatic clouds"
-              loading="lazy"
-            />
-          </div>
-          <div class="ao-dispatch-meta">02 · PASSAGES &amp; ISLANDS</div>
-          <h3>Landfall on Volcanic Coasts</h3>
-          <p>Route planning, Atlantic island horizons, and seamanship from coast to offshore.</p>
-        </a>
-
-        <a href="stories.qmd" class="ao-dispatch-card">
-          <div class="ao-dispatch-media">
-            <img
-              src="images/mountain-ridge.jpg"
-              alt="Warm sunset glow over alpine mountain ridges and evergreen valleys"
-              loading="lazy"
-            />
-          </div>
-          <div class="ao-dispatch-meta">03 · SEA TO SUMMIT</div>
-          <h3>High Ridges &amp; Field Stories</h3>
-          <p>Photography, trail notes, and travel dispatches where ocean horizons meet mountain terrain.</p>
-        </a>
-      </div>
-    </div>
-  </section>
-
-
-  <!-- =====================================================================
-       6. CHAPTER DIRECTORY — CLEAR PATHWAYS TO ALL 4 MAJOR SECTIONS
-       Preserves all existing pages without duplicate links.
-       ===================================================================== -->
-  <section class="ao-section ao-directory-section">
-    <div class="ao-container">
-      <div class="ao-directory-header ao-reveal">
-        <span class="ao-eyebrow">Navigate the Notebook</span>
-        <h2 class="ao-serif-heading">Explore by Chapter</h2>
-      </div>
-
-      <nav class="ao-chapter-list ao-reveal" aria-label="Website Sections">
-        <a href="about.qmd" class="ao-chapter-row">
-          <span class="ao-chapter-num">01</span>
-          <div class="ao-chapter-main">
-            <h3>About</h3>
-            <p>Background, perspective, and the story behind Avalee Offshore.</p>
-          </div>
-          <span class="ao-chapter-arrow" aria-hidden="true">→</span>
-        </a>
-
-        <a href="research.qmd" class="ao-chapter-row">
-          <span class="ao-chapter-num">02</span>
-          <div class="ao-chapter-main">
-            <h3>Research &amp; Projects</h3>
-            <p>Marine science inquiries, biodiversity mapping, the 2029 Atlantic Expedition, and offshore builds.</p>
-          </div>
-          <span class="ao-chapter-arrow" aria-hidden="true">→</span>
-        </a>
-
-        <a href="stories.qmd" class="ao-chapter-row">
-          <span class="ao-chapter-num">03</span>
-          <div class="ao-chapter-main">
-            <h3>Journal</h3>
-            <p>Postcards, photography, mountain trails, travel notes, and films.</p>
-          </div>
-          <span class="ao-chapter-arrow" aria-hidden="true">→</span>
-        </a>
-      </nav>
     </div>
   </section>
 
@@ -730,12 +637,47 @@ anchor-sections: false
   }
 
   /* =====================================================================
-     3. FEATURED SECTION — ON THE HORIZON (PELAGIC SLATE-NAVY & SEAFOAM)
+     3. FEATURED SECTION — ON THE HORIZON (CALM OCEAN SLIDE + BEIGE NAUTICAL CHART RECTANGLE)
      ===================================================================== */
   .ao-horizon-feature {
-    background-color: var(--ao-coastal-navy);
+    position: relative;
+    background-color: #16596b;
     color: var(--ao-card-ivory);
     padding: 6.25rem 0;
+    overflow: hidden;
+  }
+
+  .ao-horizon-ocean-bg {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  .ao-horizon-ocean-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center center;
+    display: block;
+    filter: saturate(0.84) contrast(0.98) brightness(0.94);
+  }
+
+  /* Subtle, non-distracting coastal ocean veil so heading & beige chart card pop cleanly */
+  .ao-horizon-ocean-scrim {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      180deg,
+      rgba(15, 52, 70, 0.48) 0%,
+      rgba(17, 58, 76, 0.42) 50%,
+      rgba(14, 50, 68, 0.52) 100%
+    );
+  }
+
+  .ao-horizon-inner {
+    position: relative;
+    z-index: 2;
   }
 
   .ao-horizon-header {
@@ -750,7 +692,7 @@ anchor-sections: false
     font-size: 0.7rem;
     letter-spacing: 0.16em;
     text-transform: uppercase;
-    color: var(--ao-sea-glass);
+    color: #e6f4f2;
     margin-bottom: 0.65rem;
   }
 
@@ -764,69 +706,105 @@ anchor-sections: false
     font-family: var(--ao-font-display);
     font-size: clamp(2.75rem, 4.8vw, 3.9rem);
     font-weight: 400;
-    color: #ffffff;
+    color: #ffffff !important;
     margin: 0 0 0.25rem;
     line-height: 1.04;
     border-bottom: none;
     padding-bottom: 0;
+    text-shadow: 0 2px 16px rgba(10, 35, 48, 0.28);
   }
 
   .ao-horizon-subtitle {
     font-family: var(--ao-font-display);
     font-size: clamp(1.35rem, 2.2vw, 1.68rem);
-    color: var(--ao-sea-glass);
+    color: #e4f3f1;
     margin: 0;
+    text-shadow: 0 1px 10px rgba(10, 35, 48, 0.24);
   }
 
+  /* Sharp-cornered beige 1937 nautical-chart rectangle matching About page */
   .ao-horizon-card {
+    position: relative;
     display: grid;
     grid-template-columns: 1.25fr 1fr;
-    background-color: #245673;
-    border: 1px solid rgba(188, 224, 220, 0.26);
-    border-radius: 12px;
+    background-color: #f7f3ea;
+    border: 1px solid #dfd6c5;
+    border-radius: 0;
     overflow: hidden;
-    box-shadow: 0 22px 46px rgba(11, 31, 45, 0.24);
+    box-shadow: 0 24px 52px rgba(9, 30, 44, 0.32);
+  }
+
+  .ao-horizon-chart-bg {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background-image: url("images/about-chart-bg.jpg");
+    background-size: cover;
+    background-position: center 42%;
+    background-repeat: no-repeat;
+    opacity: 0.82;
+    pointer-events: none;
   }
 
   .ao-horizon-visual {
     position: relative;
+    z-index: 1;
     min-height: 420px;
+    background-color: #f7f3ea;
+    background-image: url("images/about-chart-bg.jpg");
+    background-size: cover;
+    background-position: center 42%;
+    border-right: 1px solid #dfd6c5;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 0.75rem;
+    padding: 1.6rem 1.65rem;
     overflow: hidden;
   }
 
   .ao-horizon-img {
     width: 100%;
-    height: 100%;
-    object-fit: cover;
+    height: auto;
+    object-fit: contain;
     display: block;
+    border: 1px solid rgba(20, 53, 75, 0.22);
+    box-shadow: 0 10px 26px rgba(20, 53, 75, 0.14);
     transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   .ao-horizon-card:hover .ao-horizon-img {
-    transform: scale(1.03);
+    transform: scale(1.015);
   }
 
   .ao-horizon-badge {
-    position: absolute;
-    top: 1.2rem;
-    left: 1.2rem;
-    background: rgba(20, 53, 75, 0.82);
-    backdrop-filter: blur(8px);
-    color: #ffffff;
-    border: 1px solid rgba(188, 224, 220, 0.45);
+    display: inline-block;
+    background: rgba(252, 250, 245, 0.86);
+    color: var(--ao-deep-navy);
+    border: 1px solid #cfc4af;
+    border-left: 2.5px solid var(--ao-coral);
     font-family: var(--ao-font-mono);
     font-size: 0.68rem;
+    font-weight: 600;
     letter-spacing: 0.13em;
     text-transform: uppercase;
-    padding: 0.42rem 0.88rem;
-    border-radius: 999px;
+    padding: 0.36rem 0.78rem;
+    border-radius: 0;
   }
 
   .ao-horizon-body {
+    position: relative;
+    z-index: 1;
     padding: 2.9rem 2.7rem;
     display: flex;
     flex-direction: column;
     justify-content: center;
+    background: linear-gradient(
+      90deg,
+      rgba(247, 243, 234, 0.38) 0%,
+      rgba(252, 250, 245, 0.56) 100%
+    );
   }
 
   .ao-horizon-label {
@@ -834,7 +812,8 @@ anchor-sections: false
     font-size: 0.68rem;
     letter-spacing: 0.15em;
     text-transform: uppercase;
-    color: var(--ao-sea-glass);
+    color: var(--ao-turquoise);
+    font-weight: 600;
     margin-bottom: 0.6rem;
   }
 
@@ -843,18 +822,20 @@ anchor-sections: false
     font-size: clamp(2.2rem, 3.4vw, 2.9rem);
     font-weight: 400;
     line-height: 1.08;
-    color: #ffffff;
+    color: var(--ao-deep-navy) !important;
     margin: 0 0 1.35rem;
   }
 
   .ao-horizon-preview {
     font-size: 1.04rem;
     line-height: 1.78;
-    color: rgba(252, 250, 245, 0.92);
-    background-color: rgba(20, 53, 75, 0.34);
-    border-left: 2.5px solid var(--ao-coral-soft);
-    padding: 1.05rem 1.25rem;
-    border-radius: 0 6px 6px 0;
+    color: #fcfaf5;
+    background-color: #14425a;
+    border: 1px solid rgba(20, 53, 75, 0.22);
+    border-left: 3px solid var(--ao-coral);
+    box-shadow: 0 10px 24px rgba(20, 53, 75, 0.14);
+    padding: 1.15rem 1.35rem;
+    border-radius: 0;
     margin: 0 0 2rem;
   }
 
@@ -866,18 +847,47 @@ anchor-sections: false
     margin-top: auto;
   }
 
+  .ao-horizon-footer .ao-btn {
+    border-radius: 0;
+  }
+
   .ao-horizon-note {
     font-size: 0.82rem;
-    color: var(--ao-sea-glass);
+    color: var(--ao-blue-grey);
   }
 
   /* =====================================================================
-     4. RESEARCH PREVIEW SPREAD (SEA-MIST SCIENTIFIC ATLAS)
+     4. RESEARCH PREVIEW SPREAD (BEIGE NAUTICAL CHART & ATLANTIC MAP)
      ===================================================================== */
+  #explore-pathways {
+    position: relative;
+    background-color: #f7f3ea;
+    border-top: 1px solid #dfd6c5;
+    overflow: hidden;
+  }
+
+  #explore-pathways::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background-image: url("images/about-chart-bg.jpg");
+    background-size: cover;
+    background-position: center 52%;
+    background-repeat: no-repeat;
+    opacity: 0.68;
+    pointer-events: none;
+  }
+
+  #explore-pathways > .ao-container {
+    position: relative;
+    z-index: 2;
+  }
+
   .ao-research-text p {
     font-size: 1.04rem;
     line-height: 1.82;
-    color: var(--ao-blue-grey);
+    color: var(--ao-deep-navy);
     margin: 0 0 1.75rem;
   }
 
@@ -917,7 +927,7 @@ anchor-sections: false
   .ao-pill-muted {
     background-color: var(--ao-card-ivory);
     color: var(--ao-coastal-navy) !important;
-    border: 1px solid var(--ao-border-soft);
+    border: 1px solid #dfd6c5;
   }
 
   .ao-pill-muted:hover {
@@ -928,19 +938,19 @@ anchor-sections: false
   .ao-research-map-frame {
     background: var(--ao-card-ivory);
     padding: 1.15rem;
-    border-radius: 10px;
-    border: 1px solid var(--ao-border-soft);
-    box-shadow: 0 14px 32px rgba(20, 53, 75, 0.06);
+    border-radius: 0;
+    border: 1px solid #dfd6c5;
+    box-shadow: 0 14px 32px rgba(20, 53, 75, 0.08);
   }
 
   .ao-research-map-frame .ao-field-caption {
-    border-top-color: var(--ao-border-soft);
+    border-top-color: #dfd6c5;
   }
 
   .ao-map-link {
     display: block;
     overflow: hidden;
-    border-radius: 6px;
+    border-radius: 0;
   }
 
   .ao-map-link img {
@@ -952,163 +962,6 @@ anchor-sections: false
 
   .ao-map-link:hover img {
     transform: scale(1.015);
-  }
-
-  /* =====================================================================
-     5. VISUAL FIELD DISPATCHES — 3-COLUMN EDITORIAL PHOTO DIARY
-     Inspired by Steph Haber's clean postcard grid & Inka Cresswell's
-     ocean/wildlife visual storytelling.
-     ===================================================================== */
-  .ao-dispatches-header {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: flex-end;
-    gap: 1.5rem;
-    margin-bottom: 2.6rem;
-  }
-
-  .ao-dispatches-header .ao-serif-heading {
-    margin-bottom: 0;
-  }
-
-  .ao-dispatches-lead {
-    max-width: 380px;
-    font-size: 0.96rem;
-    line-height: 1.68;
-    color: var(--ao-blue-grey);
-    margin: 0;
-  }
-
-  .ao-dispatches-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 2rem;
-  }
-
-  .ao-dispatch-card {
-    display: flex;
-    flex-direction: column;
-    text-decoration: none !important;
-    color: var(--ao-deep-navy) !important;
-  }
-
-  .ao-dispatch-media {
-    aspect-ratio: 4 / 3;
-    border-radius: 8px;
-    overflow: hidden;
-    background-color: var(--ao-mist-bg);
-    border: 1px solid var(--ao-border-sand);
-    margin-bottom: 1.05rem;
-    box-shadow: 0 10px 26px rgba(20, 53, 75, 0.06);
-  }
-
-  .ao-dispatch-media img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-    transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-
-  .ao-dispatch-card:hover .ao-dispatch-media img {
-    transform: scale(1.045);
-  }
-
-  .ao-dispatch-meta {
-    font-family: var(--ao-font-mono);
-    font-size: 0.66rem;
-    letter-spacing: 0.13em;
-    text-transform: uppercase;
-    color: var(--ao-turquoise);
-    margin-bottom: 0.4rem;
-  }
-
-  .ao-dispatch-card h3 {
-    font-family: var(--ao-font-display);
-    font-size: 1.72rem;
-    font-weight: 400;
-    line-height: 1.14;
-    color: var(--ao-deep-navy);
-    margin: 0 0 0.4rem;
-    transition: color 0.2s ease;
-  }
-
-  .ao-dispatch-card:hover h3 {
-    color: var(--ao-turquoise);
-  }
-
-  .ao-dispatch-card p {
-    font-size: 0.93rem;
-    line-height: 1.65;
-    color: var(--ao-blue-grey);
-    margin: 0;
-  }
-
-  /* =====================================================================
-     6. CHAPTER DIRECTORY — SUN-BLEACHED COASTAL SAND-LINEN
-     ===================================================================== */
-  .ao-directory-section {
-    background-color: var(--ao-sand-bg);
-    padding: 5.5rem 0 6rem;
-  }
-
-  .ao-directory-header {
-    margin-bottom: 2rem;
-  }
-
-  .ao-chapter-list {
-    border-top: 1px solid var(--ao-border-sand);
-  }
-
-  .ao-chapter-row {
-    display: grid;
-    grid-template-columns: 3.5rem 1fr auto;
-    align-items: center;
-    gap: 1.5rem;
-    padding: 1.55rem 0.75rem;
-    border-bottom: 1px solid var(--ao-border-sand);
-    text-decoration: none !important;
-    color: var(--ao-deep-navy) !important;
-    transition: background-color 0.2s ease, padding-left 0.2s ease;
-  }
-
-  .ao-chapter-row:hover {
-    background-color: rgba(252, 250, 245, 0.7);
-    padding-left: 1.3rem;
-  }
-
-  .ao-chapter-num {
-    font-family: var(--ao-font-mono);
-    font-size: 0.76rem;
-    color: var(--ao-turquoise);
-    font-weight: 500;
-  }
-
-  .ao-chapter-main h3 {
-    font-family: var(--ao-font-display);
-    font-size: 2.05rem;
-    font-weight: 400;
-    line-height: 1.08;
-    color: var(--ao-deep-navy);
-    margin: 0 0 0.2rem;
-  }
-
-  .ao-chapter-main p {
-    font-size: 0.95rem;
-    color: var(--ao-blue-grey);
-    margin: 0;
-  }
-
-  .ao-chapter-arrow {
-    font-size: 1.3rem;
-    color: var(--ao-ocean-blue);
-    transition: transform 0.2s ease, color 0.2s ease;
-  }
-
-  .ao-chapter-row:hover .ao-chapter-arrow {
-    transform: translateX(5px);
-    color: var(--ao-coral);
   }
 
   /* =====================================================================
@@ -1211,6 +1064,8 @@ anchor-sections: false
 
     .ao-horizon-visual {
       min-height: 320px;
+      border-right: none;
+      border-bottom: 1px solid #dfd6c5;
     }
 
     .ao-horizon-body {

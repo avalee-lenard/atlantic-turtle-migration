@@ -1,0 +1,63 @@
+---
+pagetitle: "Big Bend, Texas — Avalee Offshore"
+page-layout: custom
+toc: false
+anchor-sections: false
+---
+
+```{=html}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../journal.css">
+
+<div class="jn-entry-page">
+  <div class="jn-entry-container">
+
+    <a href="../../stories.qmd#postcard-big-bend" class="jn-entry-backlink">
+      ← Back to Big Bend Postcard
+    </a>
+
+    <article class="jn-entry-sheet">
+      <div class="jn-entry-dateline">
+        <span>Big Bend National Park, Texas</span>
+        <span>·</span>
+        <span>29°15'N · 103°15'W</span>
+      </div>
+
+      <h1 class="jn-entry-title">Big Bend, Texas</h1>
+
+      <div class="jn-entry-photo-grid">
+        <figure class="jn-entry-figure">
+          <img
+            src="../../images/IMG_1532.jpg"
+            alt="Big Bend National Park stone entrance sign under a clear blue desert sky"
+          />
+        </figure>
+
+        <figure class="jn-entry-figure">
+          <img
+            src="../../images/IMG_2068.jpg"
+            alt="Soaking in the riverside hot springs beside the Rio Grande in Big Bend"
+          />
+        </figure>
+      </div>
+
+      <div class="jn-entry-prose">
+        <p>
+          <em>[Add your Big Bend story and field notes here in <code>journal/entries/big-bend-desert-notes.qmd</code> whenever you're ready.]</em>
+        </p>
+      </div>
+
+      <figure class="jn-entry-figure" style="max-width: 520px; margin-left: auto; margin-right: auto;">
+        <img
+          src="../../images/IMG_1522.jpg"
+          alt="Sunlit adobe wall and Chihuahuan Desert hills under a deep blue sky"
+        />
+      </figure>
+
+    </article>
+
+  </div>
+</div>
+```

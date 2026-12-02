@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Stories &amp; Films – Avalee Offshore</title>
+<title>Journal — Avalee Offshore – Avalee Offshore</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -39,7 +39,6 @@ ul.task-list li input[type="checkbox"] {
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="site_libs/quarto-html/popper.min.js"></script>
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
-<script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
@@ -170,50 +169,119 @@ ul.task-list li input[type="checkbox"] {
     </nav>
 </header>
 <!-- content -->
-<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<div id="quarto-content" class="quarto-container page-layout-custom page-navbar">
 <!-- sidebar -->
 <!-- margin-sidebar -->
-    
 <!-- main -->
-<main class="content" id="quarto-document-content">
 
-<header id="title-block-header" class="quarto-title-block default">
-<div class="quarto-title">
-<h1 class="title">Stories &amp; Films</h1>
+
+
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&amp;family=Instrument+Serif:ital@0;1&amp;family=Plus+Jakarta+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="journal/journal.css">
+
+<div class="jn-page">
+
+  <!-- =====================================================================
+       1. JOURNAL HERO — "WELCOME TO MY WORLD" & INTERACTIVE 3D WOODEN GLOBE
+       Backed by the same faint 1937 nautical chart ("images/about-chart-bg.jpg")
+       used on the About page, with a rotatable 3D turquoise-ocean & wooden globe.
+       ===================================================================== -->
+  <header id="world-atlas" class="jn-globe-hero" aria-labelledby="world-atlas-heading">
+    <div class="jn-globe-chart-bg" aria-hidden="true"></div>
+
+    <div class="jn-container jn-globe-hero-inner">
+
+      <div class="jn-globe-header">
+        <h1 id="world-atlas-heading" class="jn-title jn-world-title">
+          Welcome to <em>My World</em>
+        </h1>
+
+        <div class="jn-atlas-toolbar">
+          <div class="jn-atlas-controls" role="toolbar" aria-label="Globe region and zoom controls">
+            <button type="button" class="jn-map-btn is-active" data-atlas-region="world">World</button>
+            <button type="button" class="jn-map-btn" data-atlas-region="americas">Americas</button>
+            <button type="button" class="jn-map-btn" data-atlas-region="asiapacific">Asia-Pacific</button>
+            <span class="jn-controls-sep" aria-hidden="true"></span>
+            <button type="button" class="jn-map-btn jn-map-btn-icon" data-atlas-zoom="in" aria-label="Zoom in">+</button>
+            <button type="button" class="jn-map-btn jn-map-btn-icon" data-atlas-zoom="out" aria-label="Zoom out">−</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="jn-globe-wrap">
+        <div id="jn-atlas-stage" class="jn-globe-stage">
+          <svg id="jn-atlas-svg" class="jn-atlas-svg" viewbox="0 0 680 680" preserveaspectratio="xMidYMid meet" role="img" aria-label="Interactive 3D wooden globe showing travel destinations — drag to rotate"></svg>
+
+          <div id="jn-pins-layer" class="jn-pins-layer"></div>
+
+          <div id="jn-pin-album" class="jn-pin-album" role="dialog" aria-label="Location photograph preview" aria-hidden="true"></div>
+        </div>
+
+        <p class="jn-globe-hint">Drag globe to explore · Hover or tap featured pins for photos</p>
+      </div>
+
+    </div>
+  </header>
+
+
+  <!-- =====================================================================
+       2. "DEAR DIARY..." HEADER & POSTCARD GALLERY ON WARM BEIGE
+       ===================================================================== -->
+  <section id="postcard-collection" class="jn-postcards-section" aria-labelledby="postcards-heading">
+    <div class="jn-container">
+
+      <div class="jn-diary-header">
+        <span class="jn-eyebrow">
+          <span class="jn-eyebrow-rule" aria-hidden="true"></span>
+          Travel Archive
+          <span class="jn-eyebrow-rule" aria-hidden="true"></span>
+        </span>
+        <h2 id="postcards-heading" class="jn-title">Dear <em>Diary...</em></h2>
+        <div class="jn-hero-divider" aria-hidden="true">
+          <span class="jn-hero-diamond"></span>
+        </div>
+        <p class="jn-intro-lead">
+          Here are some of my favorite travels, stories, and memories compiled from 19 years across the globe.
+        </p>
+      </div>
+
+      <div id="jn-postcard-gallery" class="jn-postcard-gallery"></div>
+
+    </div>
+  </section>
+
+
+  <!-- =====================================================================
+       3. SITE FOOTER
+       ===================================================================== -->
+  <footer class="jn-footer">
+    <div class="jn-container jn-footer-inner">
+      <div>
+        <a href="./index.html" class="jn-footer-brand">Avalee Offshore</a>
+      </div>
+      <nav class="jn-footer-links" aria-label="Footer navigation">
+        <a href="./index.html">Home</a>
+        <a href="./about.html">About</a>
+        <a href="./research.html">Research &amp; Projects</a>
+        <a href="./stories.html" aria-current="page">Journal</a>
+      </nav>
+    </div>
+  </footer>
+
 </div>
 
+<script src="journal/world-atlas-paths.js"></script>
+<script src="journal/journal-data.js"></script>
+<script src="journal/journal.js"></script>
 
 
-<div class="quarto-title-meta">
-
-    
-  
-    
-  </div>
-  
 
 
-</header>
-
-
-<section id="documentaries-and-photography" class="level2">
-<h2 class="anchored" data-anchor-id="documentaries-and-photography">Documentaries and Photography</h2>
-<p>This section is reserved for future ocean documentaries, short films, and photography from voyages and marine fieldwork.</p>
-<p><em>Stories, films, and photo essays coming soon.</em></p>
-
-
-</section>
-
-</main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
-    const icon = "";
-    const anchorJS = new window.AnchorJS();
-    anchorJS.options = {
-      placement: 'right',
-      icon: icon
-    };
-    anchorJS.add('.anchored');
     const isCodeAnnotation = (el) => {
       for (const clz of el.classList) {
         if (clz.startsWith('code-annotation-')) {                     

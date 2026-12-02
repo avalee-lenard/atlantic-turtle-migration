@@ -1,0 +1,83 @@
+---
+pagetitle: "Journal Entry Template — Avalee Offshore"
+page-layout: custom
+toc: false
+anchor-sections: false
+---
+
+<!-- =========================================================================
+     HOW TO CREATE A NEW JOURNAL / BLOG ENTRY FROM THIS TEMPLATE:
+     1. Copy this file into `journal/entries/` and give it a URL-friendly name,
+        e.g. `journal/entries/okinawa-reef-notes.qmd`.
+     2. Inside `journal/entries/`, update the three relative paths marked below
+        from `journal.css` -> `../journal.css`, `../stories.qmd` -> `../../stories.qmd`,
+        and `../images/...` -> `../../images/...` (or copy one of the ready-made
+        files already inside `journal/entries/`!).
+     3. Link your new entry on the back of its postcard in `journal/journal-data.js`:
+        {
+          title: "Your Entry Title",
+          meta: "Month Year · Photo Essay",
+          href: "journal/entries/okinawa-reef-notes.html"
+        }
+     ========================================================================= -->
+
+```{=html}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Special+Elite&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="journal.css">
+
+<div class="jn-entry-page">
+  <div class="jn-entry-container">
+
+    <a href="../stories.qmd#postcard-collection" class="jn-entry-backlink">
+      ← Back to World Atlas &amp; Postcards
+    </a>
+
+    <article class="jn-entry-sheet">
+      <div class="jn-template-banner">
+        <strong>REUSABLE JOURNAL ENTRY TEMPLATE:</strong> Duplicate into <code>journal/entries/</code> and replace the placeholders below with your own date, coordinates, photographs, written storytelling, optional route map, or video embed.
+      </div>
+
+      <!-- 1. DATE & LOCATION DATELINE -->
+      <div class="jn-entry-dateline">
+        <span>[Month / Season Year]</span>
+        <span>·</span>
+        <span>[Harbor, Region or Country]</span>
+        <span>·</span>
+        <span>[00.00°N, 00.00°W]</span>
+      </div>
+
+      <!-- 2. ENTRY TITLE & SUBTITLE -->
+      <h1 class="jn-entry-title">[Your Journal Entry Title Goes Here]</h1>
+      <p class="jn-entry-subtitle">[A short one-sentence deck or field-note summary framing this entry.]</p>
+
+      <!-- 3. LARGE FRAMED PHOTOGRAPH + HANDWRITTEN CAPTION -->
+      <figure class="jn-entry-figure">
+        <div class="jn-photo-placeholder" style="aspect-ratio: 16 / 10;">
+          <span class="jn-placeholder-code">LEAD PHOTOGRAPH SLOT</span>
+          <span class="jn-placeholder-text">Replace this placeholder div with &lt;img src="../../images/your-photo.jpg" alt="..." /&gt;</span>
+        </div>
+        <figcaption>[Handwritten-style photograph caption, camera note, or location detail.]</figcaption>
+      </figure>
+
+      <!-- 4. WRITTEN STORYTELLING -->
+      <div class="jn-entry-prose">
+        <p>
+          [Write your opening narrative paragraph here — this layout uses warm Cormorant Garamond book typography sized for unhurried long-form reading.]
+        </p>
+        <p>
+          [Add as many paragraphs and additional <code>&lt;figure class="jn-entry-figure"&gt;</code> blocks between paragraphs as your story needs.]
+        </p>
+      </div>
+
+      <!-- 5. OPTIONAL ROUTE / LOCATION MAP OR ADDITIONAL MEDIA (YOUTUBE / AUDIO) -->
+      <div class="jn-template-banner" style="margin-top: 2rem; margin-bottom: 0;">
+        <strong>OPTIONAL MAP OR FILM BLOCK:</strong> Drop an R <code>leaflet</code> chunk, a static route chart image, or a responsive YouTube documentary iframe right here when an entry calls for maps or film.
+      </div>
+
+    </article>
+
+  </div>
+</div>
+```
